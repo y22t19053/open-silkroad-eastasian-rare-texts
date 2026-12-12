@@ -7,6 +7,9 @@ authors:
 title: "Open Silk Road & East Asian Rare Texts Corpus: IIIF Forensics, IDP Metadata Errata, and Unrecorded Editions"
 version: 1.0.0
 date-released: 2026-12-12
+doi: "10.5281/zenodo.25128423"
+url: "https://doi.org/10.5281/zenodo.25128423"
+repository-code: "https://github.com/y22t19053/open-silkroad-eastasian-rare-texts"
 license: CC-BY-4.0
 keywords:
   - Dunhuang

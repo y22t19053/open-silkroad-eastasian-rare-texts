@@ -1,7 +1,11 @@
 # Open Silk Road & East Asian Rare Texts Corpus (v1.0.0)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128423.svg)](https://doi.org/10.5281/zenodo.25128423)
+
+
 **Author & Maintainer:** Jason Yao (Independent Researcher)  
-**License:** CC BY 4.0 (Data & Editions) / MIT (OpenCV & IIIF Scripts)
+**License:** CC BY 4.0 (Data & Editions) / MIT (OpenCV & IIIF Scripts)  
+**Permanent DOI:** [10.5281/zenodo.25128423](https://doi.org/10.5281/zenodo.25128423) (Concept) / [10.5281/zenodo.25128424](https://doi.org/10.5281/zenodo.25128424) (v1.0.1)
 
 ## Overview
 An open-source philological, codicological, and computer-vision forensics repository dedicated to first-hand discoveries, cross-shelfmark joins, and systematic metadata errata across four public international digital archives (no login required, 100% reproducible via IIIF / OpenAPI):
@@ -24,8 +28,7 @@ An open-source philological, codicological, and computer-vision forensics reposi
    - **National Archives of Japan (`303-0282`):** Multi-band optical penetration of the ink-censored copyist signature (`常陆〔弟子〕饭岛博长文`), cinnabar seal separation (`多纪氏藏书印`, `聿修堂印`, `绍翁`), and full transcription of Taki Mototane's (*柳沜*) 1820 autograph colophon on Lü Xiance's *Douzhen Youyou Xinshu* (*痘疹幼幼心书*).
 
 ## Repository Structure
-- `datasets/bl_idp_verified_errata_87_items.csv` — Machine-readable table of UUIDs, shelfmarks, bug categories, OpenCV measurements, and philological identifications.
-- `datasets/BL_IDP_Official_Submission.txt` — Formal plain-text errata report submitted to `idp@bl.uk`.
+- `datasets/bl_idp_verified_errata_core.csv` — Machine-readable table of UUIDs, shelfmarks, bug categories, OpenCV measurements, and philological identifications.
 - `scripts/idp_woodslip_ruler_cv.py` — Reproducible IIIF v3 metric ruler & slip bounding-box calibration script.
 - `editions/Jiegenfang_Suanfa_Jieyao_Critical_Summary.md` — Critical guide & key transcriptions of *Jiegenfang Suanfa Jieyao*.
 - `editions/ITKC_Rare_Ming_Qing_Fragments.md` — Critical edition & vernacular translation of rare Ming–Qing fragments in Korean collections.
