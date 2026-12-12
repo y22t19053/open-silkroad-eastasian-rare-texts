@@ -1,0 +1,40 @@
+Subject: Metadata Corrections, Cross-Shelfmark Woodblock Join & Identifications across 88 IDP Items (Or.8210, Or.8211, Or.8212, Or.12380 & Ch *)
+To: idp@bl.uk
+Date: 2026-12-12
+Author: Jason Yao (Independent Researcher)
+
+Dear International Dunhuang Project (IDP) Curatorial and Technical Team,
+
+I am writing as an independent researcher working with the open IIIF v3 endpoints of the International Dunhuang Project (https://data.idp.bl.uk) to contribute a batch of verifiable identifications, a cross-shelfmark woodblock join, palaeographic transcriptions, and systematic metadata/image-orientation corrections across 88 Dunhuang, Khara-Khoto, Loulan, Mazar-Tagh, Turfan, and Han limes items (Stein Or.8210, Or.8211, Or.8212, Or.12380, and Berlin Turfan Ch *). Every finding below has been verified directly against the full-resolution IIIF v3 canvases.
+
+1. Cross-Shelfmark Three-Piece Woodblock Join (Khara-Khoto)
+Or.12380/2722 (UUID: 317315EB8CB44D4FA6373E8F1A0EF157, opening section) + Or.12380/686 (UUID: AF8ACFAB5C1441EEBFE4CA9789287534, middle dharani section) + Or.12380/2723 (UUID: D6443766BC3D40578CB4D6AB40E8AD14, closing verse and colophon):
+All three fragments belong to the exact same double-bordered woodblock printed edition (13 characters per prose column; 14 characters in two 7-character registers for the opening gatha columns of 2723) of Fatian's Song translation of the Aparimitayur-jnana-suviniscita-tejoraja-dharani (Taisho T19n0937, Foshuo Dasheng Sheng Wuliangshou Jueding Guangmingwang Rulai Tuoluoni Jing). Currently catalogued as unidentified manuscripts rather than a single woodblock print.
+
+2. Unrecorded Bilingual/Multi-Script Features (Tangut and Uyghur-Script Mongolian)
+- Or.12380/3878 (UUID: 181807F56FE84D44B898B64CB51949AE): Woodblock print of Shihu's Guangda Fayuan Song (Taisho T32n1676) with an unrecorded Pure Land dedication verse at the end. Crucially, Canvas 2 preserves a wooden scroll-axis tag (10.99 x 2.44 cm) bearing a 7-character Tangut (Xixia) inscription, while the catalogue metadata omits Tangut from the language field.
+- Or.12380/2734 (UUID: 94060883852742CDA397BA185D0109FF): Khara-Khoto military grain-tax ledger on Recto (Canvas 0, Chinese: "wheat 1 shi 5 dou | 3 shi 7 dou 5 sheng"). Canvas 1 (Verso, upright 0 degrees) carries a vertical cursive Uyghur-script Mongolian / Old Uyghur inscription currently omitted from the language metadata.
+
+3. Systematic Metadata and Image Bugs in Han Woodslips & Wood-Shavings (Or.8211/*, 31 Valid IIIF Manifests)
+- Material mislabelling: Or.8211/1824 (UUID: 86C5E9B67E094843B07CFA94FE1BD45F) and Or.8211/1827 (UUID: 73EF09E603FA49E1BE46CCD781400418, OpenCV ruler-calibrated at 13.24 x 1.71 cm) are Han dynasty wood-shavings (xueyi) from the T.VI.b watchtower at Majuanwan, Dunhuang, currently mislabelled as "ink on paper" and undated. First full transcription of the 8 Han clerical characters on Or.8211/1827: 頊 (xu), 究 (jiu), 軔 (ren), 宿 (xiu), 檜 (gui), 龐 (pang), 走 (zou), 頊 (xu); and the 3 characters on Or.8211/2523 (UUID: A2F9092B97994275B88590D108DF8786, 6.84 x 1.76 cm): 晝 (zhou), 極 (ji), 杆 (gan).
+- Expedition misattribution (20 items): All 18 T.VI.b wood-shavings (Or.8211/1824, 1827, 1927, 2028, 2099, 2171, 2523, 2568, 2747, 2787, 2833, 3010, 3035, 3067, 3749, 3755, 3808, 3834) plus Or.8211/1040 (mount pencil mark "T.VI.b.i.310") and Or.8211/1226 (verso ink mark "T.XIV.iii.9") come from Stein's Second Expedition (1906-1908, Dunhuang limes), but are erroneously assigned to Stein's First Expedition ("Stein 1900-01", which never reached Dunhuang).
+- Dimension truncation (11.5x error): Or.8211/35 (UUID: EEEEC53152204ACEB9CF25DF7268BFA4), a complete one-chi Han calendar slip measuring 23.25 cm against the photographed centimetre scale, is truncated in the metadata to "2 centimetres".
+- Recto/Verso order inversion & duplicate "Recto" labels (11 slips): Or.8211/26, 28, 29, 35, 80, 111, 134, 143, 171(B), 387, and 518 place the modern red-ink registration reverse at Canvas 0 and the ancient Han inscription at Canvas 1, while labelling both canvases "Recto". (Note also that the manifest for Or.8211/162(B) currently returns HTTP 404.)
+
+4. Key Textual Identifications, Reclassifications, and Canvas Orientation Fixes (Dunhuang, Loulan, Mazar-Tagh, Turfan)
+- Or.8210/S.9987B (UUID: 7FDC9281EE834883A88ED93D61E3910C): Unidentified and uploaded upside-down (rotated 180 degrees on Canvas 1, with top-level viewingDirection misset to left-to-right). Recto is a Tang manuscript of Zhuangzi, Chapter 21 ("Tian Zifang"), preserving pre-Song variants ("是真畫也" and "非持其釣斯釣也", omitting two later "者" particles). Verso (Canvas 0) is a red-punctuated Tang physiognomy manual (Xiangshu).
+- Or.8210/S.9945 (UUID: C4A60C1B1F6D48FBBC5863F26ADBDBC4): Unidentified Buddhist ordination/posadha liturgical text explicitly naming the monastic community of Lingtu Monastery in Shazhou ("沙州靈圖寺僧伽").
+- Or.8212/484 (UUID: 0AB6DF9E78C647199470832703BC474A) & join Or.8212/481 (UUID: B5D0C9EC7A0C461ABDD64B3C247D11CF): Wei-Jin Loulan double-sided calligraphy practice sheet of Jijiupian Chapter 1 (with Shijing, Daya, "Juan'e" variant "鳳皇飛矣于高岡" on Verso). The faint grid on Recto is ink bleed-through from Verso rather than an astrological table; currently misclassified under "Astronomy and Divination" and "Medicine".
+- Or.8212/792(l.ii) (UUID: 7D738D971D1E4A3189981DE9BA9D1223): Four-character Yuan Khara-Khoto official pharmacy wrapper/notice reading "惠民局藥" (Huimin Pharmacy Medicine).
+- Or.8212/1211 (UUID: 6856A3A71A0449F28F2D3846C1A84AA2): Khara-Khoto Esoteric Buddhist deity-register diagram with proper-name vertical lines ("四天母 / 歡喜... / 阿羅迦 / 過你").
+- Or.8212/720 (UUID: 75B4DECD7F464278855C3B527758EF58, M.Tagh. 0430): Tang Mazar-Tagh ritual/apotropaic manual for women with double-line interlinear commentary ("雞鳴 / 兩枚 / 楷[揩]一枚 / 五穀黍粟之屬 / 梳刷").
+- Or.8210/S.10056B (UUID: 63127E64E1E84F5E870D3253E5A1B678): 9-character fragment uniquely matched by 2D column-offset autocorrelation to Kumārajīva's Vajracchedika Prajnaparamita (Diamond Sutra), Section 17, in a 16-character-per-column ruling.
+- Or.8210/S.11319(A) (UUID: 3DE2C92C9C97425C986FD1DE6D844BED): Dunhuang tripitaka wrapper tag bearing the Qianziwen shelfmark "慕字號".
+- Ch 693 (UUID: E7841442DC304ACA97BA27B1407C7ED9, Tuyoq): Daoist internal-alchemy (neidan) four-cell table ("有道 / 為德 / 陰神 / 進火"), currently misclassified as "names, list of" with Recto/Verso inverted.
+- Ch 3506 (UUID: DF3048DCDE14476ABD4C9C6406F071A8): Woodblock printed annotated calendar (juzhu liri) astronomically dated to the Jiaxu year 1154 CE; currently catalogued as an undated manuscript, with blank verso bleed-through placed at Canvas 0 ahead of Recto at Canvas 1.
+- Additional subject/frame corrections: Ch 396 (UUID: E2FA04AC55974BAF9C14A32071207BB9, Heishensan prescription, Canvas 0/1 inverted); Ch 3138 (UUID: A8FA27F5C90F427C8C29CC44C8C364AB, Manichaean text with toothache remedy on verso, misclassified as Daoism); Ch 3473 (UUID: BA183D63E1F445A294C59752C652EC28, Lunyu 18 "Weizi" with homophone glosses and household register on verso, misclassified as dictionary); Or.8210/S.8387 (UUID: 589D31C6505244A2B46D256B79A2B837, Tankuang's Dasheng Qixinlun Guangshi juan 4, misclassified as socio-economic); Or.8210/S.13490 (UUID: 1B415D7EFA684B1284AC214832511A32, Mahaparinirvana-sutra, misclassified as Daoism); plus catalogue title syncs for Or.8212/478 (UUID: 16B19512DE9F4F6992A1AE48BFC943D4, Shanghanlun fragment with military grain account on verso, cf. Wang 2007), Or.8212/1343 (UUID: EA84F6A095224F1A8B956900750EF4BE, Zhu Gong's 1108 Huorenshu juan 2, cf. Chen & Shen 2020), and Ch 3148 (UUID: 792F4FDFB76A406DBB5FD334B1DEB14E, Day-of-Illness Hemerology, Canvas 0 blank verso placed before Canvas 1 recto).
+
+Best regards,
+
+Jason Yao
+Independent Researcher
