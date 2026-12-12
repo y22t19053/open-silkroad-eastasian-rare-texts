@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《奇门统宗大全》四层木转盘与红黑奇子物理外挂（简体白话实战版）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap');
+
+    :root {
+      --bg-desk: #15120f;
+      --bg-panel: #201b17;
+      --bg-card: #28221d;
+      --border-wood: #44382d;
+      --gold-brass: #d8ad5c;
+      --vermilion: #d9412c;
+      --vermilion-soft: #ff6b57;
+      --ivory: #f4ead5;
+      --ivory-dim: #c6b89e;
+      --jade: #3ca374;
+    }
+
+    body {
+      background-color: var(--bg-desk);
+      color: var(--ivory);
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .serif-cn {
+      font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+    }
+
+    .wood-card {
+      background: linear-gradient(155deg, #251f1a 0%, #1c1713 100%);
+      border: 1px solid #3f3429;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 235, 200, 0.05);
+    }
+
+    .ivory-chip-black {
+      background: radial-gradient(circle at 32% 28%, #fbf5e6 0%, #eadbc0 72%, #cfbda0 100%);
+      color: #1c1815;
+      border: 1.5px solid #b59e7a;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .ivory-chip-red {
+      background: radial-gradient(circle at 32% 28%, #fff4e4 0%, #f1dec0 68%, #d7c09c 100%);
+      color: #c22817;
+      border: 2px solid #d9412c;
+      box-shadow: 0 0 12px rgba(217, 65, 44, 0.45), 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
+
+    .astrolabe-svg {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .ring-rotatable {
+      cursor: grab;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-rotatable.dragging {
+      cursor: grabbing;
+      transition: none;
+    }
+
+    .sector-hover:hover {
+      filter: brightness(1.12);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #181411;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #463a2e;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-700/40 selection:text-amber-100">
+
+  <!-- 顶部导航栏（全简体中文） -->
+  <header class="sticky top-0 z-30 border-b border-amber-900/40 bg-[#181410]/95 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-3 py-2.5 sm:px-5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-lg bg-gradient-to-br from-amber-700 to-red-900 border border-amber-500/40 flex items-center justify-center shadow-md">
+          <span class="serif-cn font-bold text-amber-100 text-lg">奇</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="serif-cn text-base sm:text-lg font-bold tracking-wide text-amber-100">《奇门统宗大全》四层木转盘 · 红黑奇子物理外挂</h1>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-red-950/80 border border-red-700/50 text-red-200 font-medium">简体中文白话版 · 京大孤本复原</span>
+          </div>
+          <p class="text-xs text-amber-200/60 hidden sm:block">四个大小木圆盘叠转 + 六甲棋子红黑翻面 + 看交节日支3秒定局（彻底不用算置闰拆补）</p>
+        </div>
+      </div>
+
+      <!-- 模式切换与快捷开关 -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div class="inline-flex rounded-lg bg-[#110e0c] p-1 border border-amber-900/40">
+          <button id="tabBtnWorkbench" type="button" onclick="switchWorkspaceTab('workbench')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition bg-amber-700/80 text-amber-50 shadow">
+            拨盘实操台
+          </button>
+          <button id="tabBtnTrainer" type="button" onclick="switchWorkspaceTab('trainer')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition text-amber-200/70 hover:text-amber-100">
+            30秒四步手排练手
+          </button>
+          <button id="tabBtnCompare" type="button" onclick="switchWorkspaceTab('compare')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition text-amber-200/70 hover:text-amber-100">
+            卷一转盘 vs 卷二飞盘
+          </button>
+        </div>
+
+        <button id="btnOrientation" type="button" onclick="toggleCompassOrientation()" class="px-2.5 py-1.5 rounded-lg border border-amber-800/50 bg-[#241e19] hover:bg-[#2f2720] text-xs text-amber-200 flex items-center gap-1.5 transition" title="切换传统洛书南上北下与古籍原图视角">
+          <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span id="orientationLabel">南上北下</span>
+        </button>
+
+        <button id="btnSound" type="button" onclick="toggleAudio()" class="px-2.5 py-1.5 rounded-lg border border-amber-800/50 bg-[#241e19] hover:bg-[#2f2720] text-xs text-amber-200 flex items-center gap-1.5 transition" title="木盘拨轮与象牙棋子音效开关">
+          <i id="soundIcon" data-lucide="volume-2" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span id="soundLabel">木盘音效: 开</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-3 py-4 sm:px-5 space-y-4">
+
+    <!-- 第一步：3秒口算定局引擎 -->
+    <section class="wood-card rounded-xl p-3.5 sm:p-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-amber-900/30 pb-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold">第一步：三秒口算定局</span>
+          <span class="text-xs text-amber-100/80">人话口诀：只看<strong class="text-amber-300">交节气那一天的地支</strong>定首发（子午卯酉=上元 · 寅申巳亥=中元 · 辰戌丑未=下元），之后每满5天换下一元，不管甲己符头！</span>
+        </div>
+        <!-- 预设案例按钮 -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] text-amber-200/60 mr-1">原书真实例子：</span>
+          <button type="button" onclick="loadPreset(0)" class="preset-pill px-2.5 py-1 rounded text-xs border border-amber-700/60 bg-amber-900/40 hover:bg-amber-800/50 text-amber-100 transition">1751冬至戊辰日(原书首例)</button>
+          <button type="button" onclick="loadPreset(1)" class="preset-pill px-2.5 py-1 rounded text-xs border border-amber-800/40 bg-[#1b1612] hover:bg-amber-900/30 text-amber-200/80 transition">冬至+5天癸酉日</button>
+          <button type="button" onclick="loadPreset(2)" class="preset-pill px-2.5 py-1 rounded text-xs border border-amber-800/40 bg-[#1b1612] hover:bg-amber-900/30 text-amber-200/80 transition">冬至+10天戊寅日</button>
+          <button type="button" onclick="loadPreset(3)" class="preset-pill px-2.5 py-1 rounded text-xs border border-amber-800/40 bg-[#1b1612] hover:bg-amber-900/30 text-amber-200/80 transition">小寒癸未·天辅免罪时</button>
+          <button type="button" onclick="loadPreset(4)" class="preset-pill px-2.5 py-1 rounded text-xs border border-emerald-800/50 bg-emerald-950/40 hover:bg-emerald-900/40 text-emerald-200 transition">当下排盘(大雪实例)</button>
+        </div>
+      </div>
+
+      <!-- 参数选择与自动定局对照结果 -->
+      <div class="mt-3 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label for="selTerm" class="block text-[11px] text-amber-200/60 mb-1">当前节气（24节气）</label>
+            <select id="selTerm" onchange="onParamChange()" class="w-full rounded-lg bg-[#14110e] border border-amber-800/50 px-2.5 py-1.5 text-xs text-amber-100 focus:outline-none focus:border-amber-500"></select>
+          </div>
+          <div>
+            <label for="selEntryBranch" class="block text-[11px] text-amber-200/60 mb-1">交节当天地支</label>
+            <select id="selEntryBranch" onchange="onParamChange()" class="w-full rounded-lg bg-[#14110e] border border-amber-800/50 px-2.5 py-1.5 text-xs text-amber-100 focus:outline-none focus:border-amber-500"></select>
+          </div>
+          <div>
+            <label for="inpDaysElapsed" class="block text-[11px] text-amber-200/60 mb-1">交节后第几天 (<span id="lblDaysElapsed">第1天 / +0日</span>)</label>
+            <input id="inpDaysElapsed" type="range" min="0" max="15" value="0" oninput="onDaysSliderInput()" class="w-full accent-amber-500 cursor-pointer mt-1.5" />
+          </div>
+          <div>
+            <label for="selDayStem" class="block text-[11px] text-amber-200/60 mb-1">当天日干 & 用事时辰</label>
+            <div class="flex gap-1">
+              <select id="selDayStem" onchange="onParamChange()" class="w-1/2 rounded-lg bg-[#14110e] border border-amber-800/50 px-1.5 py-1.5 text-xs text-amber-100 focus:outline-none focus:border-amber-500" title="当天日天干（日地支已按交节日支+天数自动推算）"></select>
+              <select id="selHourBranch" onchange="onParamChange()" class="w-1/2 rounded-lg bg-[#14110e] border border-amber-800/50 px-1.5 py-1.5 text-xs text-amber-100 focus:outline-none focus:border-amber-500" title="用事时辰"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3秒口算结果条 -->
+        <div class="md:col-span-5 rounded-xl bg-[#14110e] border border-amber-800/40 p-2.5 sm:px-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] text-amber-200/60" id="txtPillarSummary">戊辰日 · 丙辰时（甲寅癸旬）</div>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span id="txtBookJu" class="serif-cn text-lg sm:text-xl font-black text-amber-300">冬至下元 · 阳遁四局</span>
+              <span id="txtModHint" class="text-[11px] text-amber-200/70">（辰属下元）</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div id="badgeChaibuDiff" class="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-red-950/70 border border-red-700/50 text-red-200">
+              传统拆补：阳遁一局（两派分歧！）
+            </div>
+            <div id="txtLichunNote" class="hidden text-[10px] text-amber-400/80 mt-0.5">
+              校勘：原抄本误把立春抄反成二五八，按同页口诀「八节寻本位(艮八)」校回八五二
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 手排闯关教学横幅（仅在 Tab 2 显示） -->
+    <section id="trainerBanner" class="hidden wood-card rounded-xl p-4 border-2 border-amber-500/50">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 text-xs font-extrabold">手排闯关模式</span>
+            <h2 id="trainerStepTitle" class="serif-cn text-base sm:text-lg font-bold text-amber-200">第 1 / 4 步：找到当旬“旬首”象牙棋子，点它翻成红字面（立值符）</h2>
+          </div>
+          <p id="trainerStepDesc" class="text-xs sm:text-sm text-amber-100/85">不用背表！看上面括号里写着本时辰属于哪一旬，在右边“象牙奇子盒”或木盘外圈点那颗棋子，把它从黑字面翻成红字面。</p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="px-3 py-1.5 rounded-lg bg-[#13100d] border border-amber-800/50 text-center">
+            <div class="text-[10px] text-amber-200/60">手排耗时</div>
+            <div id="trainerTimer" class="font-mono text-base font-bold text-amber-300">00.0s</div>
+          </div>
+          <button type="button" onclick="startRandomDrill()" class="px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-xs flex items-center gap-1.5 shadow transition">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+            随机抽一局考我
+          </button>
+          <button type="button" onclick="scrambleForPractice()" class="px-2.5 py-2 rounded-lg border border-amber-700/60 bg-[#241e19] hover:bg-[#312820] text-amber-100 text-xs transition">
+            打乱重排本局
+          </button>
+        </div>
+      </div>
+      <!-- 四步进度灯 -->
+      <div id="trainerProgressRow" class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+    </section>
+
+    <!-- 实操台主体（Tab 1 & Tab 2 共用） -->
+    <div id="workbenchView" class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+      <!-- 左侧：可拖拽旋转四层同心木转盘 SVG -->
+      <div class="xl:col-span-7 wood-card rounded-xl p-3 sm:p-4 flex flex-col items-center">
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span id="statusSeal" class="serif-cn px-2.5 py-1 rounded-md text-xs font-bold border">合局校验中</span>
+            <span class="text-xs text-amber-200/70 hidden sm:inline">可直接<strong class="text-amber-200">按住鼠标/手指拖转内三圈木盘</strong>，或用右侧按钮微调</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="scrambleForPractice()" class="px-2.5 py-1 rounded-lg border border-amber-800/60 bg-[#191512] hover:bg-[#27201b] text-xs text-amber-200 transition">
+              打乱自己拨
+            </button>
+            <button type="button" onclick="autoAlignAllDiscs(true)" class="px-3 py-1 rounded-lg bg-gradient-to-r from-red-800 to-amber-700 hover:from-red-700 hover:to-amber-600 text-amber-50 text-xs font-semibold shadow flex items-center gap-1 transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              一键对准四盘
+            </button>
+          </div>
+        </div>
+
+        <!-- 四层木转盘 SVG -->
+        <div class="relative w-full max-w-[600px] aspect-square mx-auto flex items-center justify-center">
+          <svg id="astrolabeSvg" viewBox="-330 -330 660 660" class="w-full h-full astrolabe-svg drop-shadow-[0_18px_32px_rgba(0,0,0,0.75)]">
+            <defs>
+              <radialGradient id="woodDipan" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#3d2c1e" />
+                <stop offset="72%" stop-color="#2b1e14" />
+                <stop offset="96%" stop-color="#20150d" />
+                <stop offset="100%" stop-color="#5a432d" />
+              </radialGradient>
+              <radialGradient id="woodStar" cx="45%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#583f28" />
+                <stop offset="78%" stop-color="#432f1d" />
+                <stop offset="97%" stop-color="#322214" />
+                <stop offset="100%" stop-color="#755638" />
+              </radialGradient>
+              <radialGradient id="woodDoor" cx="45%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#4a3221" />
+                <stop offset="80%" stop-color="#362316" />
+                <stop offset="97%" stop-color="#28190f" />
+                <stop offset="100%" stop-color="#6b4c32" />
+              </radialGradient>
+              <radialGradient id="woodDeityFront" cx="45%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#63482e" />
+                <stop offset="82%" stop-color="#4b3520" />
+                <stop offset="100%" stop-color="#876542" />
+              </radialGradient>
+              <radialGradient id="woodDeityBack" cx="45%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#2f2a27" />
+                <stop offset="82%" stop-color="#1e1b18" />
+                <stop offset="100%" stop-color="#5c5044" />
+              </radialGradient>
+              <radialGradient id="ivoryNormal" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fdf8eb" />
+                <stop offset="75%" stop-color="#e8d7b9" />
+                <stop offset="100%" stop-color="#c4ae88" />
+              </radialGradient>
+              <radialGradient id="ivoryRedGlow" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fff7ea" />
+                <stop offset="70%" stop-color="#f5dfc0" />
+                <stop offset="100%" stop-color="#dfb98c" />
+              </radialGradient>
+            </defs>
+
+            <g id="compassRoot">
+              <!-- 第一层底层：地盘（固定不动，r = 232..318） -->
+              <g id="svgLayerDipan"></g>
+              <!-- 第二层：天盘九星 + 天盘奇子（可旋转，r = 166..232） -->
+              <g id="svgLayerStar" class="ring-rotatable"></g>
+              <!-- 第三层：天盘八门（可旋转，r = 112..166） -->
+              <g id="svgLayerDoor" class="ring-rotatable"></g>
+              <!-- 第四层顶盘：八诈神正反双面盘（可旋转可翻面，r = 56..112） -->
+              <g id="svgLayerDeity" class="ring-rotatable"></g>
+              <!-- 中心铜轴与中五寄坤二（点击可翻转顶盘正反面，r = 0..56） -->
+              <g id="svgCenterHub"></g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 图例 -->
+        <div class="w-full mt-2 pt-2.5 border-t border-amber-900/30 flex flex-wrap items-center justify-between gap-2 text-[11px] text-amber-200/75">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#ff5a43] inline-block"></span>红字 = 原书朱砂标吉（三奇 / 开休生三吉门 / 太阴六合九地九天 / 值符红面棋子）</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>外圈亮红字 = 撞上地盘预刻“击刑·门迫·入墓”雷区</span>
+          </div>
+          <span class="text-amber-300/80">点击圆盘任意一宫看白话细断</span>
+        </div>
+      </div>
+
+      <!-- 右侧：四层操控台 + 单宫细断 + 全盘格局白话解读 -->
+      <div class="xl:col-span-5 space-y-3.5">
+
+        <!-- 操控台 -->
+        <div class="wood-card rounded-xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="serif-cn text-sm sm:text-base font-bold text-amber-200 flex items-center gap-1.5">
+              <i data-lucide="disc" class="w-4 h-4 text-amber-400"></i>
+              四层木转盘与红黑奇子操控台
+            </h2>
+            <span id="targetCheatSummary" class="text-[11px] text-amber-300/90 font-medium">值符：天任 · 值使：生门</span>
+          </div>
+
+          <!-- ① 象牙奇子盒 -->
+          <div class="rounded-lg bg-[#16120f] border border-amber-900/40 p-2.5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold text-amber-100">① 象牙奇子盒（点六甲棋子翻 <span class="text-red-400">红面=值符</span> / 黑面）</span>
+              <span id="chkTokenStatus" class="text-[11px] px-1.5 py-0.5 rounded"></span>
+            </div>
+            <div id="ivoryTrayGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5"></div>
+            <div class="mt-1.5 text-[11px] text-amber-200/60 flex items-center justify-between">
+              <span>原书设计：六甲棋子一面涂红一面涂黑，轮到谁当旬首（值符）就把谁翻成红面</span>
+              <button type="button" onclick="autoFlipZhifuToken()" class="text-amber-400 hover:text-amber-300 underline shrink-0 ml-2">自动翻红</button>
+            </div>
+          </div>
+
+          <!-- ② 第二层九星盘 -->
+          <div class="rounded-lg bg-[#16120f] border border-amber-900/40 p-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-semibold text-amber-100">② 二层木盘：天盘九星（带着天盘棋子一起转）</span>
+                <span id="chkStarStatus" class="text-[11px] px-1.5 py-0.5 rounded"></span>
+              </div>
+              <p id="hintStarRule" class="text-[11px] text-amber-200/65 truncate mt-0.5">口诀：值符随时干——把翻红的值符星转到地盘时干那一宫</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="rotateRing('star', -1)" class="p-1.5 rounded bg-[#27201a] hover:bg-[#352c24] border border-amber-800/50 text-amber-100" title="逆时针拨一宫">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" onclick="alignSingleRing('star')" class="px-2 py-1 rounded bg-amber-900/50 hover:bg-amber-800/60 border border-amber-700/50 text-[11px] text-amber-100">
+                对准时干
+              </button>
+              <button type="button" onclick="rotateRing('star', 1)" class="p-1.5 rounded bg-[#27201a] hover:bg-[#352c24] border border-amber-800/50 text-amber-100" title="顺时针拨一宫">
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ③ 第三层八门盘 -->
+          <div class="rounded-lg bg-[#16120f] border border-amber-900/40 p-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-semibold text-amber-100">③ 三层木盘：天盘八门（休·开·生红字吉门）</span>
+                <span id="chkDoorStatus" class="text-[11px] px-1.5 py-0.5 rounded"></span>
+              </div>
+              <p id="hintDoorRule" class="text-[11px] text-amber-200/65 truncate mt-0.5">口诀：值使随时宫——从旬首宫按九宫数字数到当前时辰</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="rotateRing('door', -1)" class="p-1.5 rounded bg-[#27201a] hover:bg-[#352c24] border border-amber-800/50 text-amber-100" title="逆时针拨一宫">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" onclick="alignSingleRing('door')" class="px-2 py-1 rounded bg-amber-900/50 hover:bg-amber-800/60 border border-amber-700/50 text-[11px] text-amber-100">
+                对准时宫
+              </button>
+              <button type="button" onclick="rotateRing('door', 1)" class="p-1.5 rounded bg-[#27201a] hover:bg-[#352c24] border border-amber-800/50 text-amber-100" title="顺时针拨一宫">
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ④ 第四层八诈双面盘 -->
+          <div class="rounded-lg bg-[#16120f] border border-amber-900/40 p-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-semibold text-amber-100">④ 顶层最小盘：八诈神（正反双面木盘）</span>
+                <span id="chkDeityStatus" class="text-[11px] px-1.5 py-0.5 rounded"></span>
+              </div>
+              <p id="hintDeityRule" class="text-[11px] text-amber-200/65 truncate mt-0.5">口诀：阳遁正面顺排、阴遁翻背面逆排，小值符对准大值符</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button id="btnFlipDeityFace" type="button" onclick="flipDeityDiscFace()" class="px-2 py-1 rounded bg-stone-800 hover:bg-stone-700 border border-amber-700/50 text-[11px] text-amber-200 flex items-center gap-1" title="把顶层八诈木盘翻个面">
+                <i data-lucide="flip-horizontal" class="w-3 h-3"></i>
+                <span id="lblDeityFace">正面(阳)</span>
+              </button>
+              <button type="button" onclick="rotateRing('deity', -1)" class="p-1.5 rounded bg-[#27201a] hover:bg-[#352c24] border border-amber-800/50 text-amber-100" title="逆时针拨一宫">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" onclick="alignSingleRing('deity')" class="px-2 py-1 rounded bg-amber-900/50 hover:bg-amber-800/60 border border-amber-700/50 text-[11px] text-amber-100">
+                对准
+              </button>
+              <button type="button" onclick="rotateRing('deity', 1)" class="p-1.5 rounded bg-[#27201a] hover:bg-[#352c24] border border-amber-800/50 text-amber-100" title="顺时针拨一宫">
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 单宫详情卡片 -->
+        <div class="wood-card rounded-xl p-3.5">
+          <div class="flex items-center justify-between border-b border-amber-900/30 pb-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span id="selPalaceTitle" class="serif-cn text-base font-bold text-amber-300">巽四宫（东南 · 木）</span>
+              <span id="selPalaceGuxuBadge" class="text-[11px] px-2 py-0.5 rounded hidden"></span>
+            </div>
+            <span class="text-[11px] text-amber-200/50">点木盘任意扇区可切换</span>
+          </div>
+          <div id="selPalaceContent" class="space-y-2 text-xs"></div>
+        </div>
+
+        <!-- 全盘吉凶格与兵法白话速断 -->
+        <div class="wood-card rounded-xl p-3.5">
+          <div class="flex items-center justify-between border-b border-amber-900/30 pb-2 mb-2.5">
+            <h3 class="serif-cn text-sm font-bold text-amber-200 flex items-center gap-1.5">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-red-400"></i>
+              全盘吉凶格局与兵家白话速断（按原书卷一·卷五自动扫描）
+            </h3>
+          </div>
+          <div id="globalPatternsList" class="space-y-2 max-h-72 overflow-y-auto pr-1 text-xs"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tab 3：卷一木转盘 vs 卷二1751中五飞盘同屏对比 -->
+    <section id="compareView" class="hidden space-y-4">
+      <div class="wood-card rounded-xl p-4">
+        <h2 class="serif-cn text-base sm:text-lg font-bold text-amber-200">为什么同一本孤本里有两套排法？——卷一“四层木转盘” vs 卷二“中五宫全飞秘法”</h2>
+        <p class="text-xs sm:text-sm text-amber-100/80 mt-1">
+          这本清代兵家孤本其实给你配了“带装备”和“徒手”两套方案：帐篷里带着<strong class="text-amber-300">四层木转盘</strong>时，用<strong>卷一的转盘法</strong>（中五宫寄在坤二宫，拨三下木圈就排完）；万一急行军手头没带木盘，就用<strong>卷二《奇门起诀》</strong>（结尾写着“秘之勿传匪人”那套），在沙地或纸上画个九宫格，把<strong>时干、九星、八门、九诈（多一个太常）全部塞进中五宫，按 `5→6→7→8→9→1→2→3→4` 一条线顺逆飞完</strong>！下面是当前所选时辰的两套盘面实时对比：
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="wood-card rounded-xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-xs px-2 py-0.5 rounded bg-amber-600/30 border border-amber-500/40 text-amber-200 font-semibold">卷一 · 物理木转盘式</span>
+              <h3 class="serif-cn text-base font-bold text-amber-100 mt-1">四层同心圆盘旋转法（中五寄坤二 · 八诈神）</h3>
+            </div>
+          </div>
+          <div id="gridJuan1" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="wood-card rounded-xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-xs px-2 py-0.5 rounded bg-red-900/50 border border-red-600/40 text-red-200 font-semibold">卷二 · 1751秘传飞盘式</span>
+              <h3 class="serif-cn text-base font-bold text-amber-100 mt-1">中五宫九宫通飞法（星门神全入中五 · 九诈含太常）</h3>
+            </div>
+          </div>
+          <div id="gridJuan2" class="grid grid-cols-3 gap-2"></div>
+        </div>
+      </div>
+
+      <div class="wood-card rounded-xl p-4 space-y-2.5 text-xs text-amber-100/85">
+        <h3 class="serif-cn text-sm font-bold text-amber-300">原书核心口诀简体白话对照</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="rounded-lg bg-[#15110e] border border-amber-900/40 p-3 leading-relaxed">
+            <div class="font-bold text-amber-300 mb-1">【卷一第7–8页 · 四层木盘与红黑奇子原制】</div>
+            “拿木头车成大小四个圆盘：最底下最大的是地盘，刻好九星八门老家位置，再把击刑、门迫、入墓这些忌讳直接刻在格子里；上面稍小一圈刻九星；再上面小一圈刻八门；最顶上最小一圈正反两面刻八诈神（冬至后用正面顺排，夏至后翻背面逆排）。再用象牙或好木头做两副一样的九颗奇子（六仪三奇），一副放地盘、一副放天盘。六甲棋子一面写红字、一面写黑字，轮到谁当值符就翻成红面。扫一眼木盘就全明白了，根本不用费劲推算查表！”
+          </div>
+          <div class="rounded-lg bg-[#15110e] border border-amber-900/40 p-3 leading-relaxed">
+            <div class="font-bold text-red-300 mb-1">【卷二第1–3页 · 乾隆十六年辛未3秒定局法】</div>
+            “定局只看交节气那一天的地支来定上中下三元：比如乾隆十六年（1751）十一月初五戊辰日交冬至，辰戌丑未属下元，直接起冬至下局（阳4局）；过5天到初十癸酉日，子午卯酉属上元，换冬至上局（阳1局）；到十五戊寅日，寅申巳亥属中元，换冬至中局（阳7局）；到二十日癸未交小寒，未属下元，直接切小寒下局（阳5局），照样五天一局。一到交节时刻就换盘，市面上那些置闰、拆补的说法，一概丢开不管！”
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. 全简体中文数据常量（严格对应京都大学孤本 RB00023161）
+    // =========================================================================
+    const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+    const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+    const QI_YI_SEQ = ['戊', '己', '庚', '辛', '壬', '癸', '丁', '丙', '乙'];
+
+    const SIX_JIA_TOKENS = [
+      { yi: '戊', jia: '甲子', label: '甲子戊', xunBranch: 0 },
+      { yi: '己', jia: '甲戌', label: '甲戌己', xunBranch: 10 },
+      { yi: '庚', jia: '甲申', label: '甲申庚', xunBranch: 8 },
+      { yi: '辛', jia: '甲午', label: '甲午辛', xunBranch: 6 },
+      { yi: '壬', jia: '甲辰', label: '甲辰壬', xunBranch: 4 },
+      { yi: '癸', jia: '甲寅', label: '甲寅癸', xunBranch: 2 }
+    ];
+
+    const SAN_QI_LIST = ['乙', '丙', '丁'];
+
+    const SOLAR_TERMS = [
+      { name: '冬至', yang: true,  ju: [1, 7, 4] },
+      { name: '小寒', yang: true,  ju: [2, 8, 5] },
+      { name: '大寒', yang: true,  ju: [3, 9, 6] },
+      { name: '立春', yang: true,  ju: [8, 5, 2], note: true },
+      { name: '雨水', yang: true,  ju: [9, 6, 3] },
+      { name: '惊蛰', yang: true,  ju: [1, 7, 4] },
+      { name: '春分', yang: true,  ju: [3, 9, 6] },
+      { name: '清明', yang: true,  ju: [4, 1, 7] },
+      { name: '谷雨', yang: true,  ju: [5, 2, 8] },
+      { name: '立夏', yang: true,  ju: [4, 1, 7] },
+      { name: '小满', yang: true,  ju: [5, 2, 8] },
+      { name: '芒种', yang: true,  ju: [6, 3, 9] },
+      { name: '夏至', yang: false, ju: [9, 3, 6] },
+      { name: '小暑', yang: false, ju: [8, 2, 5] },
+      { name: '大暑', yang: false, ju: [7, 1, 4] },
+      { name: '立秋', yang: false, ju: [2, 5, 8] },
+      { name: '处暑', yang: false, ju: [1, 4, 7] },
+      { name: '白露', yang: false, ju: [9, 3, 6] },
+      { name: '秋分', yang: false, ju: [7, 1, 4] },
+      { name: '寒露', yang: false, ju: [6, 9, 3] },
+      { name: '霜降', yang: false, ju: [5, 8, 2] },
+      { name: '立冬', yang: false, ju: [6, 9, 3] },
+      { name: '小雪', yang: false, ju: [5, 8, 2] },
+      { name: '大雪', yang: false, ju: [4, 7, 1] }
+    ];
+
+    const RING_SECTORS = [
+      {
+        ringIdx: 0, palace: 1, name: '坎一', dir: '正北', elem: '水', branches: [0],
+        homeStar: '天蓬', shortStar: '蓬', homeDoor: '休门', shortDoor: '休', doorRed: true,
+        carvedTraps: ['死生加制'],
+        trapRules: [
+          { label: '死生加制（门迫）', check: (ctx) => ctx.door === '死门' || ctx.door === '生门', desc: '白话：死门、生门属土，转到坎一水宫，“土克水”门克宫叫门迫，做事容易受阻卡壳。' }
+        ]
+      },
+      {
+        ringIdx: 1, palace: 8, name: '艮八', dir: '东北', elem: '土', branches: [1, 2],
+        homeStar: '天任', shortStar: '任', homeDoor: '生门', shortDoor: '生', doorRed: true,
+        carvedTraps: ['伤杜加制', '丁时干墓', '甲申符刑'],
+        trapRules: [
+          { label: '伤杜加制（门迫）', check: (ctx) => ctx.door === '伤门' || ctx.door === '杜门', desc: '白话：伤门、杜门属木，转到艮八土宫，“木克土”门克宫受制。' },
+          { label: '丁奇时干入墓', check: (ctx) => ctx.skyStem === '丁' && ctx.hourGanzhi === '丁丑', desc: '白话：丁丑时天盘丁落艮八丑位，叫时干入墓，力量被锁住。' },
+          { label: '甲申庚击刑（符刑）', check: (ctx) => ctx.skyStem === '庚', desc: '白话：天盘“庚”（代表甲申）转到艮八寅位，申寅相刑，主车马磕碰、冲突受阻。' }
+        ]
+      },
+      {
+        ringIdx: 2, palace: 3, name: '震三', dir: '正东', elem: '木', branches: [3],
+        homeStar: '天冲', shortStar: '冲', homeDoor: '伤门', shortDoor: '伤', doorRed: false,
+        carvedTraps: ['开惊加刑', '甲子符刑'],
+        trapRules: [
+          { label: '开惊加制（门迫）', check: (ctx) => ctx.door === '开门' || ctx.door === '惊门', desc: '白话：开门、惊门属金，转到震三木宫，“金克木”门克宫为门迫。' },
+          { label: '甲子戊击刑（符刑）', check: (ctx) => ctx.skyStem === '戊', desc: '白话：天盘“戊”（代表甲子）转到震三卯位，子卯相刑，忌贸然投资或强攻。' }
+        ]
+      },
+      {
+        ringIdx: 3, palace: 4, name: '巽四', dir: '东南', elem: '木', branches: [4, 5],
+        homeStar: '天辅', shortStar: '辅', homeDoor: '杜门', shortDoor: '杜', doorRed: false,
+        carvedTraps: ['壬时干墓', '开惊加制', '甲寅辰刑'],
+        trapRules: [
+          { label: '开惊加制（门迫）', check: (ctx) => ctx.door === '开门' || ctx.door === '惊门', desc: '白话：开门、惊门属金，转到巽四木宫，“金克木”门克宫受制。' },
+          { label: '戊辰/壬辰时干入墓', check: (ctx) => (ctx.skyStem === '壬' || ctx.skyStem === '戊') && (ctx.hourGanzhi === '壬辰' || ctx.hourGanzhi === '戊辰'), desc: '白话：戊辰、壬辰时天盘戊或壬落巽四辰位入水土墓。' },
+          { label: '甲辰壬 / 甲寅癸击刑', check: (ctx) => ctx.skyStem === '壬' || ctx.skyStem === '癸', desc: '白话：天盘“壬”（甲辰）或“癸”（甲寅）转到巽四（含辰巳），触发辰辰自刑或寅巳相刑。' }
+        ]
+      },
+      {
+        ringIdx: 4, palace: 9, name: '离九', dir: '正南', elem: '火', branches: [6],
+        homeStar: '天英', shortStar: '英', homeDoor: '景门', shortDoor: '景', doorRed: false,
+        carvedTraps: ['休加制', '甲午符刑'],
+        trapRules: [
+          { label: '休加制（门迫）', check: (ctx) => ctx.door === '休门', desc: '白话：休门属水，转到离九火宫，“水克火”门克宫受制。' },
+          { label: '甲午辛击刑（符刑）', check: (ctx) => ctx.skyStem === '辛', desc: '白话：天盘“辛”（代表甲午）转到离九午位，午午自刑，容易因为急躁出错。' }
+        ]
+      },
+      {
+        ringIdx: 5, palace: 2, name: '坤二', dir: '西南', elem: '土', branches: [7, 8],
+        homeStar: '天芮', shortStar: '芮禽', homeDoor: '死门', shortDoor: '死', doorRed: false,
+        carvedTraps: ['伤杜加制', '乙奇癸墓', '甲戌符刑'],
+        trapRules: [
+          { label: '伤杜加制（门迫）', check: (ctx) => ctx.door === '伤门' || ctx.door === '杜门', desc: '白话：伤门、杜门属木，转到坤二土宫，“木克土”门克宫为门迫。' },
+          { label: '乙奇入墓 / 癸未时干墓', check: (ctx) => ctx.skyStem === '乙' || (ctx.skyStem === '癸' && ctx.hourGanzhi === '癸未'), desc: '白话：天盘乙木落坤二未位入木墓（奇墓），或癸未时入墓，奇力发挥不出来。' },
+          { label: '甲戌己击刑（符刑）', check: (ctx) => ctx.skyStem === '己', desc: '白话：天盘“己”（代表甲戌）转到坤二未位，戌未相刑。' }
+        ]
+      },
+      {
+        ringIdx: 6, palace: 7, name: '兑七', dir: '正西', elem: '金', branches: [9],
+        homeStar: '天柱', shortStar: '柱', homeDoor: '惊门', shortDoor: '惊', doorRed: false,
+        carvedTraps: ['景加制'],
+        trapRules: [
+          { label: '景加制（门迫）', check: (ctx) => ctx.door === '景门', desc: '白话：景门属火，转到兑七金宫，“火克金”门克宫受制，防口舌官非。' }
+        ]
+      },
+      {
+        ringIdx: 7, palace: 6, name: '乾六', dir: '西北', elem: '金', branches: [10, 11],
+        homeStar: '天心', shortStar: '心', homeDoor: '开门', shortDoor: '开', doorRed: true,
+        carvedTraps: ['景加制', '丙丁奇墓'],
+        trapRules: [
+          { label: '景加制（门迫）', check: (ctx) => ctx.door === '景门', desc: '白话：景门属火，转到乾六金宫，“火克金”门克宫受制。' },
+          { label: '丙丁奇入墓', check: (ctx) => ctx.skyStem === '丙' || ctx.skyStem === '丁', desc: '白话：天盘丙火、丁火转到乾六戌位（火墓在戌），叫三奇入墓，吉力打折。' }
+        ]
+      }
+    ];
+
+    const PALACE_TO_RING = { 1: 0, 8: 1, 3: 2, 4: 3, 9: 4, 2: 5, 5: 5, 7: 6, 6: 7 };
+
+    const EIGHT_DEITIES = [
+      { name: '值符', short: '值符', red: false },
+      { name: '腾蛇', short: '腾蛇', red: false },
+      { name: '太阴', short: '太阴', red: true },
+      { name: '六合', short: '六合', red: true },
+      { name: '勾陈', short: '勾陈', red: false },
+      { name: '朱雀', short: '朱雀', red: false },
+      { name: '九地', short: '九地', red: true },
+      { name: '九天', short: '九天', red: true }
+    ];
+
+    const PRESETS = [
+      { label: '乾隆十六年冬至原书首例', termIdx: 0, entryBranch: 4, daysElapsed: 0, dayStem: 4, hourBranch: 4 },
+      { label: '乾隆十六年冬至初十癸酉', termIdx: 0, entryBranch: 4, daysElapsed: 5, dayStem: 9, hourBranch: 6 },
+      { label: '乾隆十六年冬至十五戊寅', termIdx: 0, entryBranch: 4, daysElapsed: 10, dayStem: 4, hourBranch: 2 },
+      { label: '乾隆十六年二十癸未小寒', termIdx: 1, entryBranch: 7, daysElapsed: 0, dayStem: 9, hourBranch: 2 },
+      { label: '2026-12-12 大雪实时局', termIdx: 23, entryBranch: 11, daysElapsed: 5, dayStem: 8, hourBranch: 8 }
+    ];
+
+    const state = {
+      tab: 'workbench',
+      southUp: true,
+      soundEnabled: true,
+      termIdx: 0,
+      entryBranch: 4,
+      daysElapsed: 0,
+      dayStem: 4,
+      hourBranch: 4,
+      redTokenYi: '癸',
+      starShift: 0,
+      doorShift: 0,
+      deityShift: 0,
+      deityFace: 'front',
+      selectedRingIdx: 3,
+      trainerActive: false,
+      trainerStartMs: 0,
+      trainerElapsedSec: 0,
+      trainerDone: false
+    };
+
+    let trainerIntervalId = null;
+    let audioCtx = null;
+
+    function playWoodSound(kind) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        if (kind === 'wood') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(195, now);
+          osc.frequency.exponentialRampToValueAtTime(78, now + 0.055);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.065);
+        } else if (kind === 'ivory') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(720, now);
+          osc.frequency.exponentialRampToValueAtTime(260, now + 0.04);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } else if (kind === 'seal') {
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq, now + idx * 0.055);
+            g.gain.setValueAtTime(0.12, now + idx * 0.055);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.22);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + idx * 0.055);
+            o.stop(now + idx * 0.055 + 0.24);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function computeChartSolution() {
+      const term = SOLAR_TERMS[state.termIdx];
+      const isYang = term.yang;
+
+      const dayBranch = (state.entryBranch + state.daysElapsed) % 12;
+      const dayStem = state.dayStem;
+      const dayGanzhi = STEMS[dayStem] + BRANCHES[dayBranch];
+
+      const ziStem = (dayStem % 5) * 2;
+      const hourBranch = state.hourBranch;
+      const hourStem = (ziStem + hourBranch) % 10;
+      const hourGanzhi = STEMS[hourStem] + BRANCHES[hourBranch];
+
+      const fiveDayStep = Math.floor(state.daysElapsed / 5);
+      const cycleRefBranch = (state.entryBranch + fiveDayStep * 5) % 12;
+      let bookYuanIdx = 0;
+      if (cycleRefBranch % 3 === 0) bookYuanIdx = 0;
+      else if (cycleRefBranch % 3 === 2) bookYuanIdx = 1;
+      else bookYuanIdx = 2;
+
+      const yuanNames = ['上元', '中元', '下元'];
+      const bookJu = term.ju[bookYuanIdx];
+
+      const futouOffset = dayStem % 5;
+      const futouBranch = (dayBranch - futouOffset + 12) % 12;
+      let chaibuYuanIdx = 0;
+      if (futouBranch % 3 === 0) chaibuYuanIdx = 0;
+      else if (futouBranch % 3 === 2) chaibuYuanIdx = 1;
+      else chaibuYuanIdx = 2;
+      const chaibuJu = term.ju[chaibuYuanIdx];
+
+      const dipanByPalace = {};
+      const palaceOfStem = {};
+      for (let i = 0; i < 9; i++) {
+        const p = isYang
+          ? ((bookJu - 1 + i) % 9) + 1
+          : (((bookJu - 1 - i) % 9 + 9) % 9) + 1;
+        const s = QI_YI_SEQ[i];
+        dipanByPalace[p] = s;
+        palaceOfStem[s] = p;
+      }
+
+      const xunOffset = hourStem;
+      const xunBranch = (hourBranch - hourStem + 12) % 12;
+      const xunToken = SIX_JIA_TOKENS.find((t) => t.xunBranch === xunBranch) || SIX_JIA_TOKENS[0];
+      const xunYi = xunToken.yi;
+
+      const guBranches = [(xunBranch + 10) % 12, (xunBranch + 11) % 12];
+      const xuBranches = [(guBranches[0] + 6) % 12, (guBranches[1] + 6) % 12];
+
+      const xunPalaceNum = palaceOfStem[xunYi];
+      const zhifuHomeRingIdx = PALACE_TO_RING[xunPalaceNum];
+
+      const effectiveHourStem = STEMS[hourStem] === '甲' ? xunYi : STEMS[hourStem];
+      const hourStemPalaceNum = palaceOfStem[effectiveHourStem];
+      const hourStemRingIdx = PALACE_TO_RING[hourStemPalaceNum];
+
+      const targetStarShift = (hourStemRingIdx - zhifuHomeRingIdx + 8) % 8;
+
+      const zhishiPalaceNum = isYang
+        ? ((xunPalaceNum - 1 + xunOffset) % 9) + 1
+        : (((xunPalaceNum - 1 - xunOffset) % 9 + 9) % 9) + 1;
+      const zhishiTargetRingIdx = PALACE_TO_RING[zhishiPalaceNum];
+      const targetDoorShift = (zhishiTargetRingIdx - zhifuHomeRingIdx + 8) % 8;
+
+      const targetDeityFace = isYang ? 'front' : 'back';
+      const targetDeityShift = hourStemRingIdx;
+
+      const feipan = computeJuan2Feipan({
+        isYang,
+        bookJu,
+        dipanByPalace,
+        palaceOfStem,
+        effectiveHourStem,
+        xunPalaceNum,
+        zhishiPalaceNum
+      });
+
+      return {
+        term,
+        isYang,
+        dayStem,
+        dayBranch,
+        dayGanzhi,
+        hourStem,
+        hourBranch,
+        hourGanzhi,
+        cycleRefBranch,
+        bookYuanIdx,
+        bookYuanName: yuanNames[bookYuanIdx],
+        bookJu,
+        chaibuYuanName: yuanNames[chaibuYuanIdx],
+        chaibuJu,
+        dipanByPalace,
+        palaceOfStem,
+        xunToken,
+        xunYi,
+        xunOffset,
+        xunPalaceNum,
+        effectiveHourStem,
+        hourStemPalaceNum,
+        hourStemRingIdx,
+        zhifuHomeRingIdx,
+        zhifuStarName: xunPalaceNum === 5 ? '天禽(寄芮)' : RING_SECTORS[zhifuHomeRingIdx].homeStar,
+        zhishiDoorName: RING_SECTORS[zhifuHomeRingIdx].homeDoor,
+        zhishiPalaceNum,
+        zhishiTargetRingIdx,
+        targetStarShift,
+        targetDoorShift,
+        targetDeityFace,
+        targetDeityShift,
+        guBranches,
+        xuBranches,
+        feipan
+      };
+    }
+
+    function computeJuan2Feipan({ isYang, bookJu, palaceOfStem, effectiveHourStem, xunPalaceNum, zhishiPalaceNum }) {
+      const loshuStars = { 1: '天蓬', 2: '天芮', 3: '天冲', 4: '天辅', 5: '天禽', 6: '天心', 7: '天柱', 8: '天任', 9: '天英' };
+      const loshuDoors = { 1: '休门', 2: '死门', 3: '伤门', 4: '杜门', 5: '中寄', 6: '开门', 7: '惊门', 8: '生门', 9: '景门' };
+      const nineZhaSeq = ['值符', '腾蛇', '太阴', '六合', '勾陈', '太常', '朱雀', '九地', '九天'];
+
+      const stepPalace = (startP, step) => isYang
+        ? ((startP - 1 + step) % 9) + 1
+        : (((startP - 1 - step) % 9 + 9) % 9) + 1;
+
+      const skyStemByP = {};
+      const startStemIdx = QI_YI_SEQ.indexOf(effectiveHourStem);
+      for (let i = 0; i < 9; i++) {
+        const p = stepPalace(5, i);
+        skyStemByP[p] = QI_YI_SEQ[(startStemIdx + i) % 9];
+      }
+
+      const hourDipanP = palaceOfStem[effectiveHourStem];
+      const starOrderNums = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+      const startStarPos = starOrderNums.indexOf(hourDipanP);
+      const starByP = {};
+      for (let i = 0; i < 9; i++) {
+        const p = stepPalace(5, i);
+        const starNum = isYang
+          ? starOrderNums[(startStarPos + i) % 9]
+          : starOrderNums[(startStarPos - i + 9) % 9];
+        starByP[p] = loshuStars[starNum];
+      }
+
+      const doorByP = {};
+      for (let i = 0; i < 9; i++) {
+        const p = stepPalace(zhishiPalaceNum, i);
+        const doorNum = stepPalace(xunPalaceNum, i);
+        doorByP[p] = loshuDoors[doorNum];
+      }
+
+      const dipanZha = {};
+      for (let i = 0; i < 9; i++) {
+        const p = stepPalace(bookJu, i);
+        dipanZha[p] = nineZhaSeq[i];
+      }
+      const activeZha = dipanZha[hourDipanP] || '值符';
+      const zhaStartIdx = nineZhaSeq.indexOf(activeZha);
+      const zhaByP = {};
+      for (let i = 0; i < 9; i++) {
+        const p = stepPalace(5, i);
+        zhaByP[p] = nineZhaSeq[(zhaStartIdx + i) % 9];
+      }
+
+      return { skyStemByP, starByP, doorByP, zhaByP };
+    }
+
+    function getCurrentWheelReadout(sol) {
+      return RING_SECTORS.map((sec, r) => {
+        const dipanStem = sol.dipanByPalace[sec.palace];
+        const dipanGuest5 = sec.palace === 2 ? sol.dipanByPalace[5] : null;
+
+        const starSrcIdx = (r - state.starShift + 8) % 8;
+        const starSrcSec = RING_SECTORS[starSrcIdx];
+        const skyStem = sol.dipanByPalace[starSrcSec.palace];
+        const skyGuest5 = starSrcSec.palace === 2 ? sol.dipanByPalace[5] : null;
+
+        const doorSrcIdx = (r - state.doorShift + 8) % 8;
+        const doorSrcSec = RING_SECTORS[doorSrcIdx];
+
+        const deityIdx = state.deityFace === 'front'
+          ? (r - state.deityShift + 8) % 8
+          : (state.deityShift - r + 8) % 8;
+        const deity = EIGHT_DEITIES[deityIdx];
+
+        const ctx = {
+          door: doorSrcSec.homeDoor,
+          skyStem,
+          dipanStem,
+          hourGanzhi: sol.hourGanzhi
+        };
+        const triggeredTraps = sec.trapRules.filter((tr) => tr.check(ctx));
+
+        const isGu = sec.branches.some((b) => sol.guBranches.includes(b));
+        const isXu = sec.branches.some((b) => sol.xuBranches.includes(b));
+
+        return {
+          ringIdx: r,
+          sec,
+          dipanStem,
+          dipanGuest5,
+          starName: starSrcSec.homeStar,
+          shortStar: starSrcSec.shortStar,
+          skyStem,
+          skyGuest5,
+          doorName: doorSrcSec.homeDoor,
+          shortDoor: doorSrcSec.shortDoor,
+          doorRed: doorSrcSec.doorRed,
+          deity,
+          triggeredTraps,
+          isGu,
+          isXu
+        };
+      });
+    }
+
+    function polarToXY(radius, angleDeg) {
+      const rad = ((angleDeg - 90) * Math.PI) / 180;
+      return {
+        x: radius * Math.cos(rad),
+        y: radius * Math.sin(rad)
+      };
+    }
+
+    function sectorCenterDeg(ringIdx) {
+      const base = state.southUp ? 180 : 67.5;
+      return (base + ringIdx * 45) % 360;
+    }
+
+    function annularSectorPath(rInner, rOuter, startDeg, endDeg) {
+      const p1 = polarToXY(rOuter, startDeg);
+      const p2 = polarToXY(rOuter, endDeg);
+      const p3 = polarToXY(rInner, endDeg);
+      const p4 = polarToXY(rInner, startDeg);
+      return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${rOuter} ${rOuter} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)} A ${rInner} ${rInner} 0 0 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)} Z`;
+    }
+
+    function renderIvoryTokenSVG(x, y, r, stem, isRedFace, guestStem, clickAction) {
+      const fillUrl = isRedFace ? 'url(#ivoryRedGlow)' : 'url(#ivoryNormal)';
+      const strokeCol = isRedFace ? '#d9412c' : '#9c8460';
+      const textCol = isRedFace ? '#c42414' : '#1b1612';
+      const label = guestStem ? `${stem}/${guestStem}` : stem;
+      const fontSize = guestStem ? r * 0.85 : r * 1.12;
+      return `
+        <g class="cursor-pointer" onclick="${clickAction}">
+          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fillUrl}" stroke="${strokeCol}" stroke-width="${isRedFace ? 2.4 : 1.4}" />
+          <text x="${x.toFixed(1)}" y="${(y + fontSize * 0.36).toFixed(1)}" text-anchor="middle" fill="${textCol}" font-size="${fontSize.toFixed(1)}" font-weight="900" class="serif-cn">${label}</text>
+        </g>
+      `;
+    }
+
+    function renderAstrolabeSVG(sol, wheel) {
+      const dipanLayer = document.getElementById('svgLayerDipan');
+      let dipanHtml = `<circle cx="0" cy="0" r="320" fill="url(#woodDipan)" stroke="#7a5b3a" stroke-width="3" />`;
+      dipanHtml += `<circle cx="0" cy="0" r="314" fill="none" stroke="#a68153" stroke-opacity="0.35" stroke-width="1" />`;
+
+      wheel.forEach((cell) => {
+        const cDeg = sectorCenterDeg(cell.ringIdx);
+        const sDeg = cDeg - 22.5;
+        const eDeg = cDeg + 22.5;
+        const isSelected = state.selectedRingIdx === cell.ringIdx;
+        const hasTrap = cell.triggeredTraps.length > 0;
+
+        const sectorFill = isSelected
+          ? 'rgba(216, 173, 92, 0.16)'
+          : hasTrap
+            ? 'rgba(217, 65, 44, 0.12)'
+            : 'rgba(0, 0, 0, 0)';
+
+        dipanHtml += `<path d="${annularSectorPath(232, 316, sDeg, eDeg)}" fill="${sectorFill}" stroke="#5b432c" stroke-width="1.2" class="cursor-pointer sector-hover" onclick="selectPalaceSector(${cell.ringIdx})" />`;
+
+        const pTitlePos = polarToXY(298, cDeg);
+        const guxuTag = cell.isGu ? ' [孤]' : cell.isXu ? ' [虚]' : '';
+        dipanHtml += `
+          <g transform="translate(${pTitlePos.x.toFixed(1)}, ${pTitlePos.y.toFixed(1)}) rotate(${cDeg})" class="pointer-events-none">
+            <text x="0" y="0" text-anchor="middle" fill="${isSelected ? '#ffd584' : '#e8d5b5'}" font-size="13" font-weight="700" class="serif-cn">${cell.sec.name}·${cell.sec.shortDoor}${cell.sec.shortStar.charAt(0)}${guxuTag}</text>
+          </g>
+        `;
+
+        const trapPos = polarToXY(277, cDeg);
+        const trapText = cell.sec.carvedTraps.join(' · ');
+        const trapColor = hasTrap ? '#ff765e' : '#a89274';
+        dipanHtml += `
+          <g transform="translate(${trapPos.x.toFixed(1)}, ${trapPos.y.toFixed(1)}) rotate(${cDeg})" class="pointer-events-none">
+            <text x="0" y="0" text-anchor="middle" fill="${trapColor}" font-size="9.5" font-weight="${hasTrap ? '700' : '500'}">${trapText}</text>
+          </g>
+        `;
+
+        const tokPos = polarToXY(251, cDeg);
+        const isDipanRed = SAN_QI_LIST.includes(cell.dipanStem) || cell.dipanStem === state.redTokenYi || (cell.dipanGuest5 && cell.dipanGuest5 === state.redTokenYi);
+        dipanHtml += renderIvoryTokenSVG(
+          tokPos.x,
+          tokPos.y,
+          14.5,
+          cell.dipanStem,
+          isDipanRed,
+          cell.dipanGuest5,
+          `onWheelTokenClick('${cell.dipanStem}', ${cell.ringIdx}, event)`
+        );
+      });
+      dipanLayer.innerHTML = dipanHtml;
+
+      const starLayer = document.getElementById('svgLayerStar');
+      let starHtml = `<circle cx="0" cy="0" r="232" fill="url(#woodStar)" stroke="#8c6943" stroke-width="2.4" />`;
+      wheel.forEach((cell) => {
+        const cDeg = sectorCenterDeg(cell.ringIdx);
+        const sDeg = cDeg - 22.5;
+        const eDeg = cDeg + 22.5;
+        const isHourTarget = cell.ringIdx === sol.hourStemRingIdx;
+        starHtml += `<path d="${annularSectorPath(166, 232, sDeg, eDeg)}" fill="${isHourTarget ? 'rgba(216,173,92,0.10)' : 'transparent'}" stroke="#694d31" stroke-width="1.1" onclick="selectPalaceSector(${cell.ringIdx})" />`;
+
+        const stPos = polarToXY(211, cDeg);
+        const isAuspStar = ['天辅', '天禽', '天心', '天任'].some((k) => cell.starName.includes(k.slice(1)));
+        starHtml += `
+          <g transform="translate(${stPos.x.toFixed(1)}, ${stPos.y.toFixed(1)}) rotate(${cDeg})" class="pointer-events-none">
+            <text x="0" y="3" text-anchor="middle" fill="${isAuspStar ? '#f7e5c2' : '#d5bfa0'}" font-size="13.5" font-weight="700" class="serif-cn">${cell.starName}</text>
+          </g>
+        `;
+
+        const skyTokPos = polarToXY(185, cDeg);
+        const isSkyRed = SAN_QI_LIST.includes(cell.skyStem) || cell.skyStem === state.redTokenYi || (cell.skyGuest5 && cell.skyGuest5 === state.redTokenYi);
+        starHtml += renderIvoryTokenSVG(
+          skyTokPos.x,
+          skyTokPos.y,
+          13.5,
+          cell.skyStem,
+          isSkyRed,
+          cell.skyGuest5,
+          `onWheelTokenClick('${cell.skyStem}', ${cell.ringIdx}, event)`
+        );
+      });
+      starLayer.innerHTML = starHtml;
+
+      const doorLayer = document.getElementById('svgLayerDoor');
+      let doorHtml = `<circle cx="0" cy="0" r="166" fill="url(#woodDoor)" stroke="#84603c" stroke-width="2.2" />`;
+      wheel.forEach((cell) => {
+        const cDeg = sectorCenterDeg(cell.ringIdx);
+        const sDeg = cDeg - 22.5;
+        const eDeg = cDeg + 22.5;
+        doorHtml += `<path d="${annularSectorPath(112, 166, sDeg, eDeg)}" fill="transparent" stroke="#5d4229" stroke-width="1.1" onclick="selectPalaceSector(${cell.ringIdx})" />`;
+
+        const drPos = polarToXY(139, cDeg);
+        const doorColor = cell.doorRed ? '#ff5a43' : '#e6d5ba';
+        doorHtml += `
+          <g transform="translate(${drPos.x.toFixed(1)}, ${drPos.y.toFixed(1)}) rotate(${cDeg})" class="pointer-events-none">
+            <text x="0" y="4" text-anchor="middle" fill="${doorColor}" font-size="15" font-weight="900" class="serif-cn">${cell.doorName}</text>
+          </g>
+        `;
+      });
+      doorLayer.innerHTML = doorHtml;
+
+      const deityLayer = document.getElementById('svgLayerDeity');
+      const deityGrad = state.deityFace === 'front' ? 'url(#woodDeityFront)' : 'url(#woodDeityBack)';
+      let deityHtml = `<circle cx="0" cy="0" r="112" fill="${deityGrad}" stroke="#a17b4e" stroke-width="2.2" />`;
+      wheel.forEach((cell) => {
+        const cDeg = sectorCenterDeg(cell.ringIdx);
+        const sDeg = cDeg - 22.5;
+        const eDeg = cDeg + 22.5;
+        deityHtml += `<path d="${annularSectorPath(56, 112, sDeg, eDeg)}" fill="transparent" stroke="#6c5136" stroke-width="1" onclick="selectPalaceSector(${cell.ringIdx})" />`;
+
+        const dtPos = polarToXY(84, cDeg);
+        const dtColor = cell.deity.red ? '#ff614a' : cell.deity.name === '值符' ? '#ffd479' : '#dfd0b8';
+        deityHtml += `
+          <g transform="translate(${dtPos.x.toFixed(1)}, ${dtPos.y.toFixed(1)}) rotate(${cDeg})" class="pointer-events-none">
+            <text x="0" y="4" text-anchor="middle" fill="${dtColor}" font-size="12.5" font-weight="800" class="serif-cn">${cell.deity.name}</text>
+          </g>
+        `;
+      });
+      deityLayer.innerHTML = deityHtml;
+
+      const hub = document.getElementById('svgCenterHub');
+      const mid5Stem = sol.dipanByPalace[5];
+      const faceTag = state.deityFace === 'front' ? '八诈·正面阳顺' : '八诈·背面阴逆';
+      hub.innerHTML = `
+        <circle cx="0" cy="0" r="56" fill="#1b1510" stroke="#c89d54" stroke-width="2.5" class="cursor-pointer" onclick="flipDeityDiscFace()" />
+        <circle cx="0" cy="0" r="49" fill="none" stroke="#806238" stroke-dasharray="3 3" stroke-width="1" class="pointer-events-none" />
+        <text x="0" y="-15" text-anchor="middle" fill="#d8ad5c" font-size="10.5" font-weight="700" class="serif-cn pointer-events-none">中五(${mid5Stem})寄坤</text>
+        <text x="0" y="3" text-anchor="middle" fill="#f5e7ce" font-size="13" font-weight="900" class="serif-cn pointer-events-none">${sol.isYang ? '阳遁' : '阴遁'}${['','一','二','三','四','五','六','七','八','九'][sol.bookJu]}局</text>
+        <text x="0" y="20" text-anchor="middle" fill="${state.deityFace === 'front' ? '#ff8b78' : '#9ec5ff'}" font-size="9.5" font-weight="600" class="pointer-events-none">${faceTag}</text>
+        <text x="0" y="34" text-anchor="middle" fill="#9c886b" font-size="8.5" class="pointer-events-none">(点圆心翻面)</text>
+      `;
+    }
+
+    function initAstrolabeDrag() {
+      const svg = document.getElementById('astrolabeSvg');
+      let draggingRing = null;
+      let startAngle = 0;
+      let startShift = 0;
+
+      function getPointerPolar(evt) {
+        const rect = svg.getBoundingClientRect();
+        const clientX = evt.touches && evt.touches.length ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches && evt.touches.length ? evt.touches[0].clientY : evt.clientY;
+        const x = ((clientX - rect.left) / rect.width) * 660 - 330;
+        const y = ((clientY - rect.top) / rect.height) * 660 - 330;
+        const r = Math.sqrt(x * x + y * y);
+        const deg = (Math.atan2(y, x) * 180) / Math.PI + 90;
+        return { r, deg: (deg + 360) % 360 };
+      }
+
+      function onDown(evt) {
+        if (evt.target && evt.target.closest && evt.target.closest('g[onclick^="onWheelTokenClick"]')) {
+          return;
+        }
+        const { r, deg } = getPointerPolar(evt);
+        if (r >= 166 && r <= 232) {
+          draggingRing = 'star';
+          startShift = state.starShift;
+        } else if (r >= 112 && r < 166) {
+          draggingRing = 'door';
+          startShift = state.doorShift;
+        } else if (r >= 56 && r < 112) {
+          draggingRing = 'deity';
+          startShift = state.deityShift;
+        } else {
+          draggingRing = null;
+          return;
+        }
+        startAngle = deg;
+      }
+
+      function onMove(evt) {
+        if (!draggingRing) return;
+        const { deg } = getPointerPolar(evt);
+        let delta = deg - startAngle;
+        if (delta > 180) delta -= 360;
+        if (delta < -180) delta += 360;
+        const stepDelta = Math.round(delta / 45);
+        const nextShift = ((startShift + stepDelta) % 8 + 8) % 8;
+
+        if (draggingRing === 'star' && nextShift !== state.starShift) {
+          state.starShift = nextShift;
+          playWoodSound('wood');
+          renderAll();
+        } else if (draggingRing === 'door' && nextShift !== state.doorShift) {
+          state.doorShift = nextShift;
+          playWoodSound('wood');
+          renderAll();
+        } else if (draggingRing === 'deity' && nextShift !== state.deityShift) {
+          state.deityShift = nextShift;
+          playWoodSound('wood');
+          renderAll();
+        }
+      }
+
+      function onUp() {
+        draggingRing = null;
+      }
+
+      svg.addEventListener('mousedown', onDown);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      svg.addEventListener('touchstart', onDown, { passive: true });
+      window.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('touchend', onUp);
+    }
+
+    function onWheelTokenClick(stem, ringIdx, evt) {
+      if (evt && evt.stopPropagation) evt.stopPropagation();
+      state.selectedRingIdx = ringIdx;
+      if (!SAN_QI_LIST.includes(stem)) {
+        state.redTokenYi = stem;
+        playWoodSound('ivory');
+      }
+      renderAll();
+    }
+
+    function flipTokenFromTray(yi) {
+      state.redTokenYi = yi;
+      playWoodSound('ivory');
+      renderAll();
+    }
+
+    function autoFlipZhifuToken() {
+      const sol = computeChartSolution();
+      state.redTokenYi = sol.xunYi;
+      playWoodSound('ivory');
+      renderAll();
+    }
+
+    function rotateRing(which, delta) {
+      if (which === 'star') state.starShift = (state.starShift + delta + 8) % 8;
+      if (which === 'door') state.doorShift = (state.doorShift + delta + 8) % 8;
+      if (which === 'deity') state.deityShift = (state.deityShift + delta + 8) % 8;
+      playWoodSound('wood');
+      renderAll();
+    }
+
+    function flipDeityDiscFace() {
+      state.deityFace = state.deityFace === 'front' ? 'back' : 'front';
+      playWoodSound('wood');
+      renderAll();
+    }
+
+    function alignSingleRing(which) {
+      const sol = computeChartSolution();
+      if (which === 'star') state.starShift = sol.targetStarShift;
+      if (which === 'door') state.doorShift = sol.targetDoorShift;
+      if (which === 'deity') {
+        state.deityFace = sol.targetDeityFace;
+        state.deityShift = sol.targetDeityShift;
+      }
+      playWoodSound('wood');
+      renderAll();
+    }
+
+    function autoAlignAllDiscs(withSound) {
+      const sol = computeChartSolution();
+      state.redTokenYi = sol.xunYi;
+      state.starShift = sol.targetStarShift;
+      state.doorShift = sol.targetDoorShift;
+      state.deityFace = sol.targetDeityFace;
+      state.deityShift = sol.targetDeityShift;
+      state.selectedRingIdx = sol.hourStemRingIdx;
+      if (withSound) playWoodSound('seal');
+      renderAll();
+    }
+
+    function scrambleForPractice() {
+      const sol = computeChartSolution();
+      const wrongTokens = SIX_JIA_TOKENS.map((t) => t.yi).filter((y) => y !== sol.xunYi);
+      state.redTokenYi = wrongTokens[Math.floor(Math.random() * wrongTokens.length)];
+      state.starShift = (sol.targetStarShift + 3) % 8;
+      state.doorShift = (sol.targetDoorShift + 5) % 8;
+      state.deityFace = sol.targetDeityFace === 'front' ? 'back' : 'front';
+      state.deityShift = (sol.targetDeityShift + 2) % 8;
+      startTrainerClock();
+      playWoodSound('wood');
+      renderAll();
+    }
+
+    function startRandomDrill() {
+      state.termIdx = Math.floor(Math.random() * 24);
+      state.entryBranch = Math.floor(Math.random() * 12);
+      state.daysElapsed = Math.floor(Math.random() * 15);
+      state.dayStem = Math.floor(Math.random() * 10);
+      state.hourBranch = Math.floor(Math.random() * 12);
+      syncFormInputsFromState();
+      scrambleForPractice();
+    }
+
+    function startTrainerClock() {
+      if (trainerIntervalId) clearInterval(trainerIntervalId);
+      state.trainerActive = true;
+      state.trainerDone = false;
+      state.trainerStartMs = Date.now();
+      state.trainerElapsedSec = 0;
+      trainerIntervalId = setInterval(() => {
+        if (!state.trainerActive || state.trainerDone) return;
+        state.trainerElapsedSec = (Date.now() - state.trainerStartMs) / 1000;
+        const el = document.getElementById('trainerTimer');
+        if (el) el.textContent = state.trainerElapsedSec.toFixed(1) + 's';
+      }, 100);
+    }
+
+    function selectPalaceSector(ringIdx) {
+      state.selectedRingIdx = ringIdx;
+      playWoodSound('ivory');
+      renderAll();
+    }
+
+    function evaluateManuscriptPatterns(sol, wheel) {
+      const patterns = [];
+
+      const ds = STEMS[sol.dayStem];
+      const hg = sol.hourGanzhi;
+      const isTianfuPardon =
+        ((ds === '甲' || ds === '己') && hg === '己巳') ||
+        ((ds === '乙' || ds === '庚') && hg === '甲申') ||
+        ((ds === '丙' || ds === '辛') && hg === '甲午') ||
+        ((ds === '丁' || ds === '壬') && hg === '甲午') ||
+        ((ds === '戊' || ds === '癸') && hg === '甲寅');
+      if (isTianfuPardon) {
+        patterns.push({
+          type: 'ausp',
+          tag: '奇格 · 天辅免罪时',
+          title: `天辅时有罪当释（${ds}日撞上${hg}时）`,
+          desc: '白话（卷一第12页）：甲己日己巳时、乙庚日甲申时、丙辛/丁壬日甲午时、戊癸日甲寅时，这五个时辰叫“天辅时有罪能释之”，利官司脱身、解围赦免。'
+        });
+      }
+
+      const wuBuyuMap = { '甲': '庚', '乙': '辛', '丙': '壬', '丁': '癸', '戊': '甲', '己': '乙', '庚': '丙', '辛': '丁', '壬': '戊', '癸': '己' };
+      if (STEMS[sol.hourStem] === wuBuyuMap[ds]) {
+        patterns.push({
+          type: 'omin',
+          tag: '大凶 · 五不遇时',
+          title: `五不遇时（${ds}日遇${sol.hourGanzhi}时，时干克日干）`,
+          desc: '白话（卷一第14页）：当前时干同性克日干，百事不顺，行军忌出兵，宜静守待时。'
+        });
+      }
+
+      if (state.starShift === 0 || state.doorShift === 0) {
+        patterns.push({
+          type: 'omin',
+          tag: '格局 · 伏吟',
+          title: `${state.starShift === 0 && state.doorShift === 0 ? '星门全伏吟（原地不动）' : state.starShift === 0 ? '九星伏吟' : '八门伏吟'}`,
+          desc: '白话（卷一第15页）：星或门趴在老家原地没动，只适合死守营寨、收账收粮，忌主动远征出击。'
+        });
+      }
+      if (state.starShift === 4 || state.doorShift === 4) {
+        patterns.push({
+          type: 'omin',
+          tag: '格局 · 返吟',
+          title: `${state.starShift === 4 && state.doorShift === 4 ? '星门全返吟（对冲翻转）' : state.starShift === 4 ? '九星返吟' : '八门返吟'}`,
+          desc: '白话（卷一第15页）：星或门刚好转到180度对面冲宫，主事情反复折腾、快进快出、兵马调动频繁。'
+        });
+      }
+
+      wheel.forEach((c) => {
+        const pName = c.sec.name;
+        const sky = c.skyStem;
+        const earth = c.dipanStem;
+        const door = c.doorName;
+        const deity = c.deity.name;
+
+        if (door === '休门' && (earth === '丁' || c.dipanGuest5 === '丁')) {
+          patterns.push({
+            type: 'ausp',
+            tag: `${pName} · 吉格`,
+            title: '玉女守门（天盘休门落在地盘丁奇上）',
+            desc: '白话（卷一第10页）：最利私下密谋、宴请说合、暗中设伏行事。'
+          });
+        }
+
+        if (sky === '戊' && earth === '丙') {
+          patterns.push({
+            type: 'ausp',
+            tag: `${pName} · 大吉`,
+            title: '青龙回首（天盘甲子戊 + 地盘丙奇）',
+            desc: '白话（卷一第9页）：第一等大吉格，主出师奏捷、求官办事顺遂。'
+          });
+        }
+        if (sky === '丙' && earth === '戊') {
+          patterns.push({
+            type: 'ausp',
+            tag: `${pName} · 大吉`,
+            title: '飞鸟跌穴（天盘丙奇 + 地盘甲子戊）',
+            desc: '白话（卷一第9页）：主省力成事、安营扎寨自带地利。'
+          });
+        }
+
+        if (door === '生门' && sky === '丙' && earth === '丁') {
+          patterns.push({ type: 'ausp', tag: `${pName} · 九遁`, title: '天遁（生门 + 天盘丙 + 地盘丁）', desc: '白话：利正面出师攻讨、上书献策。' });
+        }
+        if (door === '开门' && sky === '乙' && earth === '己') {
+          patterns.push({ type: 'ausp', tag: `${pName} · 九遁`, title: '地遁（开门 + 天盘乙 + 地盘己）', desc: '白话（卷五）：可以“遁迹隐形”，最利藏兵扎寨、修筑掩体。' });
+        }
+        if (door === '休门' && sky === '丁' && deity === '太阴') {
+          patterns.push({ type: 'ausp', tag: `${pName} · 九遁`, title: '人遁（休门 + 天盘丁 + 太阴）', desc: '白话：最利派密探侦察、暗中结盟找贵人。' });
+        }
+        if (door === '生门' && sky === '丙' && deity === '九天') {
+          patterns.push({ type: 'ausp', tag: `${pName} · 九遁`, title: '神遁（生门 + 天盘丙 + 九天）', desc: '白话：利祭祀鼓舞士气、主动扬兵先声夺人。' });
+        }
+        if ((door === '生门' || door === '休门') && sky === '丁' && deity === '九地') {
+          patterns.push({ type: 'ausp', tag: `${pName} · 九遁`, title: '鬼遁（生/休门 + 天盘丁 + 九地）', desc: '白话（卷五）：专门用来半夜偷营劫寨、奇袭设伏，神鬼不觉！' });
+        }
+        if ((door === '休门' || door === '开门' || door === '生门') && sky === '乙' && c.sec.palace === 4) {
+          patterns.push({ type: 'ausp', tag: `${pName} · 九遁`, title: `风遁（${door} + 乙奇落东南巽风宫）`, desc: '白话：利顺风火攻、水战借风。' });
+        }
+        if ((door === '休门' || door === '开门' || door === '生门') && sky === '乙' && earth === '辛') {
+          patterns.push({ type: 'ausp', tag: `${pName} · 九遁`, title: `云遁（${door} + 天盘乙 + 地盘辛）`, desc: '白话：利趁阴雨大雾潜行转移兵力。' });
+        }
+
+        if (SAN_QI_LIST.includes(sky) && door === sol.zhishiDoorName) {
+          patterns.push({
+            type: 'ausp',
+            tag: `${pName} · 吉格`,
+            title: `三奇得使（天盘${sky}奇刚好配值使${door}）`,
+            desc: '白话（卷十二专图）：三奇拿到值使门的尚方宝剑，就算宫里有小凶也能化险为夷。'
+          });
+        }
+
+        if (sky === '乙' && earth === '辛') {
+          patterns.push({ type: 'omin', tag: `${pName} · 凶格`, title: '青龙逃走（天盘乙 + 地盘辛）', desc: '白话：防手下逃跑、军心离散、钱财流失。' });
+        }
+        if (sky === '辛' && earth === '乙') {
+          patterns.push({ type: 'omin', tag: `${pName} · 凶格`, title: '白虎猖狂（天盘辛 + 地盘乙）', desc: '白话：对手势猛猖狂，宜退避守势勿硬刚。' });
+        }
+        if (sky === '癸' && earth === '丁') {
+          patterns.push({ type: 'omin', tag: `${pName} · 凶格`, title: '腾蛇夭矫（天盘癸 + 地盘丁）', desc: '白话：主口舌官司纠缠、营寨夜惊或火烛虚惊。' });
+        }
+        if (sky === '丁' && earth === '癸') {
+          patterns.push({ type: 'omin', tag: `${pName} · 凶格`, title: '朱雀投江（天盘丁 + 地盘癸）', desc: '白话：主消息石沉大海、文书丢失、打官司吃亏。' });
+        }
+        if (sky === '庚' && earth === '丙') {
+          patterns.push({ type: 'omin', tag: `${pName} · 兵占`, title: '太白入荧（天盘庚 + 地盘丙）', desc: '白话（卷三口诀）：“太白入荧，贼即来”——敌军马上要攻过来，赶紧设伏严防！' });
+        }
+        if (sky === '丙' && earth === '庚') {
+          patterns.push({ type: 'omin', tag: `${pName} · 兵占`, title: '荧入太白（天盘丙 + 地盘庚）', desc: '白话（卷三口诀）：“荧入太白，贼即去”——敌军即将撤退。' });
+        }
+
+        c.triggeredTraps.forEach((tr) => {
+          patterns.push({
+            type: 'omin',
+            tag: `${pName} · 地盘刻忌`,
+            title: tr.label,
+            desc: tr.desc
+          });
+        });
+      });
+
+      const guNames = sol.guBranches.map((b) => BRANCHES[b]).join('');
+      const xuNames = sol.xuBranches.map((b) => BRANCHES[b]).join('');
+      const zhifuCell = wheel.find((c) => c.skyStem === sol.xunYi || c.skyGuest5 === sol.xunYi) || wheel[0];
+      patterns.unshift({
+        type: 'tactic',
+        tag: '野战保命口诀 · 背孤击虚 & 急则从神',
+        title: `本旬“孤”在${guNames}方 · 对冲“虚”在${xuNames}方｜紧急突围走${zhifuCell.sec.name}（${zhifuCell.sec.dir}）`,
+        desc: `白话：打架或对阵要背靠“孤”位（${guNames}）去打对面的“虚”位（${xuNames}），原书说“背孤击虚，一女可敌十夫”；万一遇险来不及细算，直接往大值符所在的${zhifuCell.sec.name}（${zhifuCell.sec.dir}）突围，叫“急则从神”。`
+      });
+
+      return patterns;
+    }
+
+    function renderAll() {
+      const sol = computeChartSolution();
+      const wheel = getCurrentWheelReadout(sol);
+
+      document.getElementById('lblDaysElapsed').textContent = `第${state.daysElapsed + 1}天 / +${state.daysElapsed}日`;
+      document.getElementById('txtPillarSummary').textContent =
+        `${sol.dayGanzhi}日 · ${sol.hourGanzhi}时（${sol.xunToken.label}旬 · 空亡孤${BRANCHES[sol.guBranches[0]]}${BRANCHES[sol.guBranches[1]]}）`;
+      const cnNums = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+      document.getElementById('txtBookJu').textContent =
+        `${sol.term.name}${sol.bookYuanName} · ${sol.isYang ? '阳遁' : '阴遁'}${cnNums[sol.bookJu]}局`;
+      document.getElementById('txtModHint').textContent =
+        `（参考支“${BRANCHES[sol.cycleRefBranch]}”属${sol.bookYuanName}）`;
+
+      const badgeDiff = document.getElementById('badgeChaibuDiff');
+      if (sol.chaibuJu !== sol.bookJu) {
+        badgeDiff.className = 'inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-red-950/80 border border-red-600/60 text-red-200';
+        badgeDiff.textContent = `传统拆补法：${sol.isYang ? '阳遁' : '阴遁'}${cnNums[sol.chaibuJu]}局（两派分歧！）`;
+      } else {
+        badgeDiff.className = 'inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-950/60 border border-emerald-700/50 text-emerald-200';
+        badgeDiff.textContent = `传统拆补法：同为${sol.isYang ? '阳遁' : '阴遁'}${cnNums[sol.chaibuJu]}局（此刻一致）`;
+      }
+
+      const lichunNote = document.getElementById('txtLichunNote');
+      if (sol.term.note) lichunNote.classList.remove('hidden');
+      else lichunNote.classList.add('hidden');
+
+      renderAstrolabeSVG(sol, wheel);
+
+      const okToken = state.redTokenYi === sol.xunYi;
+      const okStar = state.starShift === sol.targetStarShift;
+      const okDoor = state.doorShift === sol.targetDoorShift;
+      const okDeity = state.deityFace === sol.targetDeityFace && state.deityShift === sol.targetDeityShift;
+      const allAligned = okToken && okStar && okDoor && okDeity;
+
+      const setChip = (id, ok, okTxt, waitTxt) => {
+        const el = document.getElementById(id);
+        if (ok) {
+          el.className = 'text-[11px] px-1.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-600/50 text-emerald-300 font-semibold whitespace-nowrap shrink-0';
+          el.textContent = '✓ ' + okTxt;
+        } else {
+          el.className = 'text-[11px] px-1.5 py-0.5 rounded bg-amber-950/80 border border-amber-700/50 text-amber-300 whitespace-nowrap shrink-0';
+          el.textContent = waitTxt;
+        }
+      };
+
+      setChip('chkTokenStatus', okToken, `已翻红${sol.xunToken.label}`, `待翻红：${sol.xunToken.label}`);
+      setChip('chkStarStatus', okStar, `${sol.zhifuStarName}已对准${RING_SECTORS[sol.hourStemRingIdx].name}`, `目标：${sol.zhifuStarName}→${RING_SECTORS[sol.hourStemRingIdx].name}`);
+      setChip('chkDoorStatus', okDoor, `${sol.zhishiDoorName}已转到${RING_SECTORS[sol.zhishiTargetRingIdx].name}`, `目标：${sol.zhishiDoorName}→${RING_SECTORS[sol.zhishiTargetRingIdx].name}`);
+      setChip('chkDeityStatus', okDeity, `${sol.isYang ? '正面' : '背面'}小值符已对准`, `目标：${sol.isYang ? '正面' : '背面'}·值符→${RING_SECTORS[sol.hourStemRingIdx].name}`);
+
+      document.getElementById('targetCheatSummary').textContent =
+        `大值符：${sol.zhifuStarName}(${sol.xunYi}) · 值使：${sol.zhishiDoorName}`;
+      document.getElementById('hintStarRule').textContent =
+        `大值符“${sol.zhifuStarName}”找地盘时干“${sol.effectiveHourStem}” → 转到【${RING_SECTORS[sol.hourStemRingIdx].name}】`;
+      document.getElementById('hintDoorRule').textContent =
+        `旬首在${sol.xunPalaceNum}宫，${sol.isYang ? '顺' : '逆'}数${sol.xunOffset}步到${sol.zhishiPalaceNum}宫 → 把“${sol.zhishiDoorName}”转到【${RING_SECTORS[sol.zhishiTargetRingIdx].name}】`;
+      document.getElementById('hintDeityRule').textContent =
+        `${sol.isYang ? '冬至后用正面(阳顺)' : '夏至后翻背面(阴逆)'}，把顶圈小值符转到【${RING_SECTORS[sol.hourStemRingIdx].name}】`;
+      document.getElementById('lblDeityFace').textContent =
+        state.deityFace === 'front' ? '正面(阳顺)' : '背面(阴逆)';
+
+      const statusSeal = document.getElementById('statusSeal');
+      if (allAligned) {
+        statusSeal.className = 'serif-cn px-2.5 py-1 rounded-md text-xs font-bold border bg-emerald-950/80 border-emerald-500/60 text-emerald-200 shadow';
+        statusSeal.textContent = '四盘合局 · 了然在目';
+        if (state.trainerActive && !state.trainerDone) {
+          state.trainerDone = true;
+          playWoodSound('seal');
+        }
+      } else {
+        statusSeal.className = 'serif-cn px-2.5 py-1 rounded-md text-xs font-bold border bg-amber-950/80 border-amber-600/60 text-amber-200';
+        statusSeal.textContent = '手动拨盘中（还未对准当前时辰）';
+      }
+
+      const trayEl = document.getElementById('ivoryTrayGrid');
+      trayEl.innerHTML = SIX_JIA_TOKENS.map((tok) => {
+        const isRed = state.redTokenYi === tok.yi;
+        const cls = isRed ? 'ivory-chip-red' : 'ivory-chip-black';
+        return `
+          <button type="button" onclick="flipTokenFromTray('${tok.yi}')" class="${cls} rounded-lg py-1.5 px-1 text-center transition transform hover:-translate-y-0.5">
+            <div class="text-[10px] opacity-75 font-semibold">${tok.jia}</div>
+            <div class="serif-cn text-sm font-black leading-tight">${tok.yi}${isRed ? '·红' : '·黑'}</div>
+          </button>
+        `;
+      }).join('');
+
+      renderTrainerGuide(sol, { okToken, okStar, okDoor, okDeity, allAligned });
+
+      const selCell = wheel[state.selectedRingIdx] || wheel[0];
+      document.getElementById('selPalaceTitle').textContent =
+        `${selCell.sec.name}宫（${selCell.sec.dir} · 五行属${selCell.sec.elem}）`;
+      const guxuBadge = document.getElementById('selPalaceGuxuBadge');
+      if (selCell.isGu || selCell.isXu) {
+        guxuBadge.className = selCell.isGu
+          ? 'text-[11px] px-2 py-0.5 rounded bg-purple-950/80 border border-purple-500/50 text-purple-200 font-semibold'
+          : 'text-[11px] px-2 py-0.5 rounded bg-sky-950/80 border border-sky-500/50 text-sky-200 font-semibold';
+        guxuBadge.textContent = selCell.isGu ? '本旬空亡“孤”位（宜背靠此方）' : '空亡对冲“虚”位（宜朝此方出击）';
+      } else {
+        guxuBadge.className = 'hidden';
+      }
+
+      const trapHtml = selCell.triggeredTraps.length
+        ? selCell.triggeredTraps.map((t) => `<div class="p-2 rounded bg-red-950/60 border border-red-700/50 text-red-200"><strong>撞上地盘刻忌【${t.label}】</strong>：${t.desc}</div>`).join('')
+        : `<div class="p-2 rounded bg-emerald-950/35 border border-emerald-800/40 text-emerald-200/90">安全：本宫未触发地盘预刻的“${selCell.sec.carvedTraps.join(' / ')}”雷区。</div>`;
+
+      document.getElementById('selPalaceContent').innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="rounded bg-[#16120f] border border-amber-900/40 p-2">
+            <div class="text-[10px] text-amber-200/60">顶层八诈神</div>
+            <div class="serif-cn text-sm font-bold ${selCell.deity.red ? 'text-red-400' : 'text-amber-100'}">${selCell.deity.name}${selCell.deity.red ? ' (红吉)' : ''}</div>
+          </div>
+          <div class="rounded bg-[#16120f] border border-amber-900/40 p-2">
+            <div class="text-[10px] text-amber-200/60">三层天盘门</div>
+            <div class="serif-cn text-sm font-bold ${selCell.doorRed ? 'text-red-400' : 'text-amber-100'}">${selCell.doorName}${selCell.doorRed ? ' (红吉)' : ''}</div>
+          </div>
+          <div class="rounded bg-[#16120f] border border-amber-900/40 p-2">
+            <div class="text-[10px] text-amber-200/60">二层九星+天盘奇子</div>
+            <div class="serif-cn text-sm font-bold text-amber-100">${selCell.starName} · <span class="text-amber-300">${selCell.skyStem}${selCell.skyGuest5 ? '/' + selCell.skyGuest5 : ''}</span></div>
+          </div>
+          <div class="rounded bg-[#16120f] border border-amber-900/40 p-2">
+            <div class="text-[10px] text-amber-200/60">底层地盘奇子</div>
+            <div class="serif-cn text-sm font-bold text-amber-200">${selCell.dipanStem}${selCell.dipanGuest5 ? ' (寄' + selCell.dipanGuest5 + ')' : ''}</div>
+          </div>
+        </div>
+        ${trapHtml}
+      `;
+
+      const patterns = evaluateManuscriptPatterns(sol, wheel);
+      const patContainer = document.getElementById('globalPatternsList');
+      patContainer.innerHTML = patterns.map((p) => {
+        const boxCls = p.type === 'ausp'
+          ? 'bg-emerald-950/45 border-emerald-700/50 text-emerald-100'
+          : p.type === 'tactic'
+            ? 'bg-amber-950/50 border-amber-600/50 text-amber-100'
+            : 'bg-red-950/45 border-red-800/50 text-red-100';
+        const badgeCls = p.type === 'ausp'
+          ? 'bg-emerald-800/70 text-emerald-100'
+          : p.type === 'tactic'
+            ? 'bg-amber-700/80 text-stone-950 font-bold'
+            : 'bg-red-900/80 text-red-100';
+        return `
+          <div class="rounded-lg border p-2.5 ${boxCls}">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[10px] px-1.5 py-0.5 rounded ${badgeCls}">${p.tag}</span>
+              <span class="font-bold text-xs">${p.title}</span>
+            </div>
+            <p class="text-[11px] opacity-85 mt-1 leading-relaxed">${p.desc}</p>
+          </div>
+        `;
+      }).join('');
+
+      renderComparisonGrids(sol, wheel);
+    }
+
+    function renderTrainerGuide(sol, flags) {
+      const steps = [
+        {
+          done: flags.okToken,
+          short: '① 翻红值符棋子',
+          title: `第 1 / 4 步：把本时辰的旬首“${sol.xunToken.label}”棋子翻成红字面`,
+          desc: `当前是 ${sol.hourGanzhi}时，归“${sol.xunToken.label}”管。请在右边象牙奇子盒里点一下“${sol.xunYi}”，把它翻成红面当大值符。`
+        },
+        {
+          done: flags.okStar,
+          short: '② 拨九星大值符加时干',
+          title: `第 2 / 4 步：转第二圈九星盘，把“${sol.zhifuStarName}”转到时干“${sol.effectiveHourStem}”所在的【${RING_SECTORS[sol.hourStemRingIdx].name}】`,
+          desc: `口诀“值符随时干”：看最外圈地盘的“${sol.effectiveHourStem}”在${RING_SECTORS[sol.hourStemRingIdx].name}，按住第二圈木盘拖过去（或点右侧旋转钮），让红棋子和${sol.zhifuStarName}停在${RING_SECTORS[sol.hourStemRingIdx].name}。`
+        },
+        {
+          done: flags.okDoor,
+          short: '③ 拨八门值使到时宫',
+          title: `第 3 / 4 步：转第三圈八门盘，把值使“${sol.zhishiDoorName}”转到【${RING_SECTORS[sol.zhishiTargetRingIdx].name}】`,
+          desc: `口诀“值使随时宫”：旬首${sol.xunToken.jia}老家在${sol.xunPalaceNum}宫，${sol.isYang ? '阳遁顺数' : '阴遁逆数'} ${sol.xunOffset} 步数到 ${sol.zhishiPalaceNum} 宫${sol.zhishiPalaceNum === 5 ? '（中五寄坤二）' : ''}，把${sol.zhishiDoorName}拨到${RING_SECTORS[sol.zhishiTargetRingIdx].name}！`
+        },
+        {
+          done: flags.okDeity,
+          short: '④ 翻/拨最顶层八诈盘',
+          title: `第 4 / 4 步：确认顶盘是【${sol.isYang ? '正面(阳顺)' : '背面(阴逆)'}】，再把小值符转到【${RING_SECTORS[sol.hourStemRingIdx].name}】`,
+          desc: `口诀“小值符加大值符”：阳遁正面朝上、阴遁点圆心翻到背面，然后把最里圈的“值符”对准${RING_SECTORS[sol.hourStemRingIdx].name}。`
+        }
+      ];
+
+      const activeStep = steps.find((s) => !s.done);
+      const titleEl = document.getElementById('trainerStepTitle');
+      const descEl = document.getElementById('trainerStepDesc');
+
+      if (!activeStep) {
+        titleEl.textContent = `漂亮！四层木盘全部拨准合局（耗时 ${state.trainerElapsedSec.toFixed(1)} 秒）`;
+        descEl.textContent = '你已经亲手排完这一局了！扫一眼盘上哪里红字集中就是吉方，再点“随机抽一局考我”练几次就能形成肌肉记忆。';
+      } else {
+        titleEl.textContent = activeStep.title;
+        descEl.textContent = activeStep.desc;
+      }
+
+      document.getElementById('trainerProgressRow').innerHTML = steps.map((s) => `
+        <div class="rounded-lg px-2.5 py-1.5 border ${s.done ? 'bg-emerald-950/70 border-emerald-600/50 text-emerald-200' : 'bg-[#15110e] border-amber-900/40 text-amber-200/70'} flex items-center justify-between">
+          <span class="font-semibold">${s.short}</span>
+          <span>${s.done ? '✓ 完成' : '待拨'}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderComparisonGrids(sol, wheel) {
+      const loshuOrder = [4, 9, 2, 3, 5, 7, 8, 1, 6];
+      const palaceTitles = { 1: '坎一', 2: '坤二', 3: '震三', 4: '巽四', 5: '中五', 6: '乾六', 7: '兑七', 8: '艮八', 9: '离九' };
+
+      const g1 = document.getElementById('gridJuan1');
+      g1.innerHTML = loshuOrder.map((p) => {
+        if (p === 5) {
+          return `
+            <div class="rounded-lg bg-[#14110e] border border-amber-900/40 p-2.5 flex flex-col justify-between min-h-[104px]">
+              <div class="text-[11px] text-amber-400/80 font-bold">中五宫（中枢）</div>
+              <div class="serif-cn text-center my-auto">
+                <div class="text-xs text-amber-200/70">天禽 · 地盘<span class="text-amber-300 font-bold">${sol.dipanByPalace[5]}</span></div>
+                <div class="text-[11px] text-amber-200/50 mt-0.5">木转盘寄在坤二宫</div>
+              </div>
+            </div>
+          `;
+        }
+        const cell = wheel[PALACE_TO_RING[p]];
+        return `
+          <div class="rounded-lg bg-[#171310] border border-amber-800/40 p-2.5 flex flex-col justify-between min-h-[104px]">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-amber-200/90">${cell.sec.name}</span>
+              <span class="${cell.deity.red ? 'text-red-400 font-bold' : 'text-amber-200/70'}">${cell.deity.name}</span>
+            </div>
+            <div class="my-1 flex items-center justify-between">
+              <span class="serif-cn text-sm font-bold ${cell.doorRed ? 'text-red-400' : 'text-amber-100'}">${cell.doorName}</span>
+              <span class="serif-cn text-xs text-amber-200">${cell.starName}</span>
+            </div>
+            <div class="flex items-center justify-between text-xs border-t border-amber-900/30 pt-1">
+              <span class="text-amber-300 font-bold">天:${cell.skyStem}${cell.skyGuest5 ? '/' + cell.skyGuest5 : ''}</span>
+              <span class="text-amber-100/75">地:${cell.dipanStem}${cell.dipanGuest5 ? '/' + cell.dipanGuest5 : ''}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const g2 = document.getElementById('gridJuan2');
+      const fp = sol.feipan;
+      g2.innerHTML = loshuOrder.map((p) => {
+        const isCenter = p === 5;
+        return `
+          <div class="rounded-lg ${isCenter ? 'bg-red-950/35 border-red-700/50' : 'bg-[#171310] border-amber-800/40'} border p-2.5 flex flex-col justify-between min-h-[104px]">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold ${isCenter ? 'text-red-300' : 'text-amber-200/90'}">${palaceTitles[p]}${isCenter ? '·入中起飞' : ''}</span>
+              <span class="text-amber-200/80">${fp.zhaByP[p]}</span>
+            </div>
+            <div class="my-1 flex items-center justify-between">
+              <span class="serif-cn text-sm font-bold text-amber-100">${fp.doorByP[p]}</span>
+              <span class="serif-cn text-xs text-amber-200">${fp.starByP[p]}</span>
+            </div>
+            <div class="flex items-center justify-between text-xs border-t border-amber-900/30 pt-1">
+              <span class="text-amber-300 font-bold">天:${fp.skyStemByP[p]}</span>
+              <span class="text-amber-100/75">地:${sol.dipanByPalace[p]}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchWorkspaceTab(tab) {
+      state.tab = tab;
+      const wb = document.getElementById('workbenchView');
+      const trBanner = document.getElementById('trainerBanner');
+      const cmp = document.getElementById('compareView');
+
+      const btnWb = document.getElementById('tabBtnWorkbench');
+      const btnTr = document.getElementById('tabBtnTrainer');
+      const btnCp = document.getElementById('tabBtnCompare');
+
+      const activeCls = 'px-2.5 py-1.5 rounded-md text-xs font-semibold transition bg-amber-700/80 text-amber-50 shadow';
+      const idleCls = 'px-2.5 py-1.5 rounded-md text-xs font-semibold transition text-amber-200/70 hover:text-amber-100';
+
+      btnWb.className = tab === 'workbench' ? activeCls : idleCls;
+      btnTr.className = tab === 'trainer' ? activeCls : idleCls;
+      btnCp.className = tab === 'compare' ? activeCls : idleCls;
+
+      if (tab === 'compare') {
+        wb.classList.add('hidden');
+        trBanner.classList.add('hidden');
+        cmp.classList.remove('hidden');
+      } else {
+        wb.classList.remove('hidden');
+        cmp.classList.add('hidden');
+        if (tab === 'trainer') {
+          trBanner.classList.remove('hidden');
+          if (!state.trainerActive) scrambleForPractice();
+        } else {
+          trBanner.classList.add('hidden');
+        }
+      }
+      renderAll();
+    }
+
+    function toggleCompassOrientation() {
+      state.southUp = !state.southUp;
+      document.getElementById('orientationLabel').textContent = state.southUp ? '南上北下' : '古籍原图视角';
+      playWoodSound('wood');
+      renderAll();
+    }
+
+    function toggleAudio() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('soundLabel').textContent = state.soundEnabled ? '木盘音效: 开' : '木盘音效: 关';
+      if (state.soundEnabled) playWoodSound('ivory');
+    }
+
+    function populateSelectors() {
+      const selTerm = document.getElementById('selTerm');
+      selTerm.innerHTML = SOLAR_TERMS.map((t, i) =>
+        `<option value="${i}">${t.name}（${t.yang ? '阳' : '阴'}${t.ju.join('·')}）</option>`
+      ).join('');
+
+      const selEntryBranch = document.getElementById('selEntryBranch');
+      selEntryBranch.innerHTML = BRANCHES.map((b, i) => {
+        const grp = i % 3 === 0 ? '上元' : i % 3 === 2 ? '中元' : '下元';
+        return `<option value="${i}">${b}支交节（首发${grp}）</option>`;
+      }).join('');
+
+      const selDayStem = document.getElementById('selDayStem');
+      selDayStem.innerHTML = STEMS.map((s, i) => `<option value="${i}">日干：${s}</option>`).join('');
+
+      const selHourBranch = document.getElementById('selHourBranch');
+      selHourBranch.innerHTML = BRANCHES.map((b, i) => `<option value="${i}">${b}时</option>`).join('');
+    }
+
+    function syncFormInputsFromState() {
+      document.getElementById('selTerm').value = String(state.termIdx);
+      document.getElementById('selEntryBranch').value = String(state.entryBranch);
+      document.getElementById('inpDaysElapsed').value = String(state.daysElapsed);
+      document.getElementById('selDayStem').value = String(state.dayStem);
+      document.getElementById('selHourBranch').value = String(state.hourBranch);
+    }
+
+    function onParamChange() {
+      state.termIdx = parseInt(document.getElementById('selTerm').value, 10) || 0;
+      state.entryBranch = parseInt(document.getElementById('selEntryBranch').value, 10) || 0;
+      state.daysElapsed = parseInt(document.getElementById('inpDaysElapsed').value, 10) || 0;
+      state.dayStem = parseInt(document.getElementById('selDayStem').value, 10) || 0;
+      state.hourBranch = parseInt(document.getElementById('selHourBranch').value, 10) || 0;
+
+      if (state.tab === 'trainer') {
+        scrambleForPractice();
+      } else {
+        autoAlignAllDiscs(true);
+      }
+    }
+
+    function onDaysSliderInput() {
+      onParamChange();
+    }
+
+    function loadPreset(idx) {
+      const p = PRESETS[idx];
+      if (!p) return;
+      state.termIdx = p.termIdx;
+      state.entryBranch = p.entryBranch;
+      state.daysElapsed = p.daysElapsed;
+      state.dayStem = p.dayStem;
+      state.hourBranch = p.hourBranch;
+      syncFormInputsFromState();
+      if (state.tab === 'trainer') {
+        scrambleForPractice();
+      } else {
+        autoAlignAllDiscs(true);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateSelectors();
+      syncFormInputsFromState();
+      initAstrolabeDrag();
+      autoAlignAllDiscs(false);
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
