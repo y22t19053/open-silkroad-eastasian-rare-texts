@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this dataset, joins, transcriptions, or OpenCV measurement pipeline, please cite it as below."
+authors:
+  - family-names: "Yao"
+    given-names: "Jason"
+    affiliation: "Independent Researcher"
+title: "Open Silk Road & East Asian Rare Texts Corpus: IIIF Forensics, IDP Metadata Errata, and Unrecorded Editions"
+version: 1.0.0
+date-released: 2026-12-12
+license: CC-BY-4.0
+keywords:
+  - Dunhuang
+  - Khara-Khoto
+  - Turfan
+  - Han wooden slips
+  - International Dunhuang Programme
+  - IIIF
+  - History of Chinese Mathematics
+  - Korean Yeonhangnok
