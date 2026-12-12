@@ -5,7 +5,7 @@
 
 **Author & Maintainer:** Jason Yao (Independent Researcher)  
 **License:** CC BY 4.0 (Data & Editions) / MIT (OpenCV & IIIF Scripts)  
-**Permanent DOI:** [10.5281/zenodo.25128423](https://doi.org/10.5281/zenodo.25128423) (Concept — always resolves to latest release) / [10.5281/zenodo.25128424](https://doi.org/10.5281/zenodo.25128424) (v1.0.1) / [10.5281/zenodo.25130547](https://doi.org/10.5281/zenodo.25130547) (v1.1.0)
+**Permanent DOI:** [10.5281/zenodo.25128423](https://doi.org/10.5281/zenodo.25128423) (Concept — always resolves to latest release) / [10.5281/zenodo.25128424](https://doi.org/10.5281/zenodo.25128424) (v1.0.1) / [10.5281/zenodo.25130547](https://doi.org/10.5281/zenodo.25130547) (v1.1.0) / [10.5281/zenodo.25134280](https://doi.org/10.5281/zenodo.25134280) (v1.2.0)
 
 ## Overview
 An open-source philological, codicological, and computer-vision forensics repository dedicated to first-hand discoveries, cross-shelfmark joins, and systematic metadata errata across eight public international digital archives (no login required, 100% reproducible via IIIF / OpenAPI):
