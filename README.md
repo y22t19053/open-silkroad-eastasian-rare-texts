@@ -1,4 +1,4 @@
-# Open Silk Road, East Asian & European Rare Texts and Historical Ciphers Corpus (v1.4.0)
+# Open Silk Road, East Asian & European Rare Texts and Historical Ciphers Corpus (v1.5.0)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128423.svg)](https://doi.org/10.5281/zenodo.25128423)
 
@@ -87,3 +87,36 @@ An open-source philological, codicological, and computer-vision forensics reposi
 - `editions/Fragmentarium_StGallen_CodSang553_Antwerp_MAGP6474_Report.md` — Paleographic proof of St. Gallen `Cod. Sang. 553` (`F-l2v3`) upper offset (Vetus Latina Matthew 20:17) & Antwerp `MAG-P 64.74` (`F-rjkx`) Anglo-Norman octosyllabic *Visio Tnugdali* *codex unicus*.
 - `editions/Cambridge_MS_Or102_1_and_102_2_Vastu_Cakra_Report.md` and `scripts/verify_cambridge_or102_cakras.py` — Canonical edition & modular mathematical verifier for Viśvakarman's *Haṭṭacakra* & *Vāmasūrya-cakra* in Cambridge `MS Or.102.1` + `MS Or.102.2` foliation proof.
 - `editions/BnF_Dunhuang_Pelliot_3480_6040_3803_and_Egyptien170_Report.md` — Diplomatic transcriptions & catalogue enrichments for BnF `Pelliot chinois 3480, 6040, 3803` and Theban *Book of the Dead* papyrus `Égyptien 170`.
+
+
+### Wave 3 & Wave 4 Historical Cryptanalysis Expansion (Tracks P–W, December 2026 — `dbourdeau/cyphersolver` Issues `#2175–#2177`, `#2181–#2182`, `#2184–#2186`, `#2190`)
+
+16. **Track P — Crown of Aragon Royal Chancery System II (1496–1498, ACA `Sástago 193 Lío B`, `DECODE R10175–R10180`):**
+    - Complete recovery of an omitted 16-line cipher paragraph on `DECODE R10179` Image 3 (`ACA_COLECCIONES_Reserva_012_193_B_045_3`, 5 July 1497, Ferdinand II & Isabella I to Garcilaso de la Vega on the Gran Capitán Gonzalo Fernández de Córdoba's campaign against Olivito in Calabria), plus stroke-level palaeographic restorations on the 25 August 1498 Zaragoza postscript (`DECODE R10180`, Issue `#2177`).
+    - Edition & Verifier: `editions/Aragon_1496_1498_System_II_and_DECODE_R10180_Cryptanalysis_Report.md`, `scripts/verify_aragon_1496_1498_ciphers.py`.
+
+17. **Track Q — WWII German Order Police Double-Box Transposition (`orpo1942` / `G.P.D. 665`, 27 Feb 1942) & 1944 French Resistance Radio-Suitcase Cipher (`5-11-44`):**
+    - Compiled C++17 `1.12 x 10^8`-trial blind `Doka` double-box solver and algebraic conjugation equivalence theorem proving why `C42` and `C43` share the exact same daily key and pinpointing the irreducible 1942 manual transposition anomalies (`editions/orpo1942_cryptanalysis_report.md`, `scripts/verify_orpo1942_cryptanalysis.py`, `scripts/orpo1942_doka_solver.cpp`, Issue `#2177`).
+    - Paleographic & chronological audit of Didier Clarençon's 93-group French Resistance cryptogram (`mon 20 du 5-11-44 col. NR-53 - GR-94`, post-Liberation Nov 1944 military/clandestine procedure, `editions/french_resistance_1944_suitcase_cipher_audit.md`, `scripts/verify_french_resistance_1944_cipher.py`).
+
+18. **Track R — Meiji Cabinet 45-Kana *Iroha* Beaufort Involution to Prime Minister Itō Hirobumi (`Catalogue 4641, 4650, 4652`, 1894–1896, 100% Solved — Issue `#2181`):**
+    - Proves the 1894–1896 Meiji Cabinet katakana cipher is the exact closed-form period-1 Beaufort reflection $P_t = I_{(22 - c_t) \bmod 45}$ over the 45-kana *Iroha* ring (`イ <-> ム`, fixed point `ヲ` at index 11; `+20.46 sigma` on `4641`, `+17.78 sigma` on `4652`).
+    - Solves Minister Inoue Kaoru's uncensored 12 Feb 1895 Seoul loan wire (`4641`, `278/278 = 100%`, recovering `日本紙幣ヲ押シ付ケ` omitted in *Hisho ruisan* p. 531), redates `4650` via its Shinagawa Meiji 27 postmark and `JACAR B07090597700` to 14 Nov 1894 IGHQ eve-of-Port-Arthur intelligence (`210/210 = 100%`), and solves Acting FM Saionji Kinmochi's 13 Feb 1896 Korean Righteous Army (`乙未義兵`) wire (`4652`, `343/343 = 100%`, collated with `JACAR B08090170800`).
+    - Edition & Verifier: `editions/SinoJapaneseWar_1895_1896_ItoHirobumi_Katakana_Ciphers_4641_4650_4652_Report.md`, `scripts/verify_ito_1895_1896_katakana_ciphers.py`.
+
+19. **Track S — Late-Qing Waiwubu 1902 `洪密` (`Hong`-Code) Complete Reconstruction (`Catalogue 7153` + `7143, 7144, 7145, 7148, 7158` — Issues `#2175` & `#2182`):**
+    - Reconstructs **418 strictly 1-to-1 bijective `洪密` entries** across 122 Kangxi radicals obeying 100% zero-exception radical-stroke-tier monotonicity (`Tiers 1..10`) and 37 `XXX1` Row-1 radical heads ($p = 10^{-37}$).
+    - Solves `Catalogue 7153` (`qing1909t331`) at `100%` (`103/103`) and all five open `0%` Shanghai International Opium Commission `洪密` bounties at **`435 / 441 = 98.64%`** combined strict read share (`7143: 98.89%`, `7144: 97.78%`, `7145: 100.00%`, `7148: 98.43%`, `7158: 98.73%`), plus 100% completion of Chiang Kai-shek & Ma Fuxiang's May 1930 Dalai Lama / Nepal crisis telegram (`nanking1930`, Issue `#2177`).
+    - Editions & Verifiers: `editions/Qing1909_HongCode_and_Nanking1930_DalaiLama_Complete_Decipherment.md`, `editions/Qing1909_HongCode_Five_Catalogue_Bounties_7143_7144_7145_7148_7158_Solution.md`, `scripts/verify_qing1909_and_nanking1930_telegrams.py`, `scripts/verify_qing1909_hong_five_bounties.py`.
+
+20. **Track T — Late-Qing Overseas Legation Five-Digit Repacked Ciphers (`Catalogue 7149, 7154, 7155, 7156, 7157` + Sibling `2199` — Issue `#2184`):**
+    - Uncovers the universal `4 x 5 = 5 x 4` row-wise International Telegraph Regulations repacking law across Washington (`7149`, Wu Tingfang, `19/19 = 100%` CTC, Manila Medical Conference), London (`7154`, Chen Yifan, `17/18 = 94.4%` / `100%` `洪密`), St Petersburg (`7155`, Sa Yintu, `56/56 = 100%` `洪密` + newly discovered sibling cipher `2199`), Berlin (`7156`, Yinchang, `29/35 = 82.9%`, `100%` of docket substance), and Paris (`7157`, Liu Shixun, `71/71 = 100%` `洪密`, $Z = 77.76\sigma$).
+    - Edition & Verifier: `editions/Qing_1907_1909_FiveDigit_Legation_Ciphers_7149_7154_7155_7156_7157_Report.md`, `scripts/verify_qing_5digit_legation_ciphers.py`.
+
+21. **Track U — Late-Qing Waiwubu 1906 `午密` (`Wu`-Code) Digit-Reversed Dual-Page Architecture (`targets/qingwu1909`: `Catalogue 7142, 7151, 7146, 7147, 7152` — Issue `#2190`):**
+    - Discovers the **Digit-Reversed Dual-Page Splitting Law (`Page AB <-> Page BA`)** across all 17 multi-page Kangxi radicals (`432` strictly bijective `午密` entries), lifting the 1,291-group corpus from `61.66%` (`1/5 read`) to **`1,238 / 1,291 = 95.89%`** (`7142: 100.00%`, `7151: 95.15%`, `7146: 98.23%`, `7147: 98.15%`, `7152: 93.54%`).
+    - Edition & Verifier: `editions/Qing1909_WuCode_7142_7146_7147_7151_7152_Report.md`, `scripts/verify_qingwu1909_five_telegrams.py`.
+
+22. **Track V & Track W — Primary JACAR Scan Promotions Across 13 Republican Revolutionary Targets (1913–1917) & Wellington Koo's 1932 Moscow Cipher (`Catalogue 7141` — Issues `#2176`, `#2185`, `#2186`):**
+    - Primary 300-DPI JACAR Gaimushō microfilm audits across `rongmi1916`, `gongmi1916` (recovering omitted 2nd sheet of `N07`), `ctcplain1913` (`20/20` complete), `wenmi1916g0` (`7/7` complete), `sixteenth1916` (`6/6` complete, identifying `王統`), `wenmi1916y0`, `ylchang1916`, `rosamonde1915` (Sun Yat-sen & Soong Ching-ling), `laisaosang1915`, `newyork1915`, `thirtieth1915`, `thirteenth1916` (`210,000 yen` to Chen Qimei & Tian Tong `田桐`), and `seventeenth1916` (Shaanxi Hongmen leader Xu Langxi `徐朗西`), plus a `+13.17 sigma` forensic classification of `Catalogue 7141` (`R29`, 24 July 1932 Moscow -> V. K. Wellington Koo `FRANK` 2-letter-differential private codebook).
+    - Editions & Verifiers: `editions/SunYatSen_HuangXing_1916_1917_Intercepted_Ciphers_Breakthrough.md`, `editions/SunYatSen_SoongChingLing_1913_1916_JACAR_Scan_Promotions_BatchA.md`, `editions/WellingtonKoo_1932_Cat7141_and_SunYatSen_Condensers_BatchB_Report.md`, `scripts/verify_1916_1917_revolutionary_telegrams.py`, `scripts/verify_sunyatsen_1913_1916_batchA.py`, `scripts/verify_wellingtonkoo_and_batchB_condensers.py`.

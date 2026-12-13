@@ -5,7 +5,7 @@ authors:
     given-names: "Jason"
     affiliation: "Independent Researcher"
 title: "Open Silk Road, East Asian & European Rare Texts and Historical Ciphers Corpus: IIIF Forensics, Paleographic Identifications, Astronomical Dating, and Keyless Cryptanalysis"
-version: 1.4.0
+version: 1.5.0
 date-released: 2026-12-13
 doi: "10.5281/zenodo.25128423"
 url: "https://doi.org/10.5281/zenodo.25128423"
@@ -24,3 +24,6 @@ keywords:
   - Shixian-li Astronomy
   - Historical Mandarin Phonology
   - IIIF
+  - Qing Diplomatic Telegraph Codes
+  - Meiji Japanese Katakana Ciphers
+  - Republican Chinese Revolutionary Ciphers
