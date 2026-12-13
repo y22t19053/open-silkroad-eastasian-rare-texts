@@ -1,4 +1,4 @@
-# Open Silk Road & East Asian Rare Texts Corpus (v1.2.0)
+# Open Silk Road & East Asian Rare Texts Corpus (v1.3.0)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128423.svg)](https://doi.org/10.5281/zenodo.25128423)
 
@@ -40,6 +40,18 @@ An open-source philological, codicological, and computer-vision forensics reposi
 7. **Track G — Early-Qing Missionary Mandarin Phonology (1703 Canton Woodblock) & Kangxi-Court Lexica/Astronomy Concordance (100 Verified Entries):**
    - **Bavarian State Library Munich (`Cod.sin. 29` / `bsb00074389`, Open IIIF):** Machine-readable phonological and colloquial grammar dataset (`55` entries) from Francisco Varo's 1703 Canton woodblock *Arte de la lengua Mandarina*, encoding the 5-tone diacritic system (`ù īn` 五音 with glottal-stop entering tone `[-ʔ]`), the earliest explicit Mandarin 3rd-tone & 4th-tone sandhi rules (`mài pìng` 買餅 `3+3 -> quasi 1+3` vs. `mài mái` 買賣 `3+4`), sharp-vs-rounded (`尖團分立`) minimal pairs (`kīun` 軍 vs. `sîun` 巡, `kiúen` 卷 vs. `ç'hiûen` 全), preserved velar nasal initial `*[ŋ-]`, and early-Qing colloquial sentences.
    - **Vatican Library Pure-Text Concordance (`Borg.cin.359`, `Borg.cin.503`, `Borg.cin.439` — Zero Image Redistribution):** 100% copyright-compliant pure-text concordance (`45` entries, zero image slices) covering the post-1705 unpublished *Chinese-Spanish Dictionary* (`Borg.cin.359`, including trans-Pacific Mexican Spanish gloss `atole` for `米粥`), *Lexicon Sinicum* (`Borg.cin.503` `P.a hablar` colloquial register items), and `Borg.cin.439` (`p. 5` French Jesuit Kangxi-court memorial documenting bilateral scientific exchange with the Paris *Académie Royale des Sciences*, resolving `紀訓` as Pierre Frapperie `樊繼訓` alongside Bouvet, Foucquet, Rhodes, Gollet, Parrenin, and Régis, plus the bound vernacular courtroom tale *Sima Mao Judging Cases in Yama's Court* `司馬貌斷獄` on `p. 91`).
+
+8. **Track H — Uppsala University Library (`O okat. 86` & `O Rosén X:14`, Public Domain):**
+   - Identifies Uppsala's uncatalogued and undated `"Chinesisk botanik och zoologie [O okat. 86]"` as a c. 1800–Dec 1847 Canton-export polychrome abridged album of Li Shizhen's *Bencao gangmu* 《本草綱目》 (consecutive Juan 18 entries 18.9–18.12 `番木鼈`, `馬兜鈴`, `榼藤子`, `預知子` with `乃仙棗之訛`, and Juan 43 `龍` & `鼉` *Alligator sinensis*), and supplies missing Manchu/Mongolian titles and *Svenska Mongolmissionen* provenance for `O Rosén X:14` (*Meng wen zhiyao* 蒙文指要).
+
+9. **Track I — Cambridge University Library Unidentified Sanskrit Palm-Leaf Manuscripts (Pure-Text Identifications & Canvas Collation):**
+   - Definitively identifies `MS Or.2354.6` (*Taittirīya Garbhiṇī-saṃskāra / Pitṛmedha Ājyahoma* manual per *Āgniveśyagṛhyasūtra* 3.10.3 & *Smṛtimuktāphala* p. 684), `MS Or.157.3` (**unreported 3rd extant Sanskrit witness of the Buddhist *Karmavibhaṅgasūtra*** matching `T. 81` 《分別善惡報應經》 + restoring misplaced Canvases 3–4 [Fol. 32]), and `MS Add.2249` (**unedited 28-*adhyāya* Nepalese Śaiva *Dhanurveda* redacted by the son of Babhruvarman**, Fol. `110v1–5`).
+
+10. **Track J — NYPL `MssCol 948` Unidentified Medieval Estonian / Reval Parchments (`1331 – c. 1546`, Public Domain):**
+    - Transcribes and identifies all 9 previously `"unidentified"` charters from the dispersed medieval *Revaler Ratsarchiv* (Tallinn), extending the collection's chronological span from `1345–1493` to `1331 – c. 1546`—anchored by `OversizeXX4 (1)`, the original sealed **3 March 1428 Roman Pantheon Definitive Sentence of the Papal Rota** closing the *Reval School Dispute* (*Der Revaler Schulstreit*), plus resolving the 1345 `"Bishop Godfredus"` joint-issuer reading on `58939896`.
+
+11. **Track K — European Undeciphered Archival Ciphers (`DECODE 4334–4337 & 5019–5020`) & WWII `Sticky T52A` Verifier:**
+    - Keyless *ab-initio* decipherment of Swedish National Archives (*Riksarkivet* E 701) `DECODE 4336 & 4337` ($4\times 6\times 3$ modular affine homophonic lattice + nomenclator, correcting `1628` misdating to **Feb 1625** London dispatches from J. J. von Rusdorff to Axel Oxenstierna) and `DECODE 4334 & 4335` ($\Sigma_{23}$ Classical Roman shift, correcting `1628` to **Mar–Apr 1624**, enclosing James I's secret Westminster marriage commission), plus Klášter u Nepomuka Monastery Archive (`SOA Plzeň`) `DECODE 5019 & 5020` (**3 Feb 1720** cipher instructions of Emperor Karl VI), with standalone Python verifiers.
 
 ## Repository Structure
 - `datasets/bl_idp_verified_errata_core.csv` and `datasets/BL_IDP_Official_Submission.txt` (official 88-item BL IDP submission archive) — Machine-readable table of UUIDs, shelfmarks, bug categories, OpenCV measurements, and philological identifications.
