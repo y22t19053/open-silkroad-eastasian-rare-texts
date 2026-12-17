@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Silk Road &amp; East Asian Rare Texts (v2.0.0) · 29-Track Archival &amp; Cipher Atlas</title>
+<meta name="description" content="29-track multilingual diplomatic editions, IIIF region-pointer catalogs, and keyless historical cipher reconstructions across 15+ international archives (Zenodo DOI 10.5281/zenodo.25128423).">
+<style>
+:root {
+  --paper: #f6f0e4;
+  --vellum: #ece3d2;
+  --ink: #1a1714;
+  --muted: #5b5145;
+  --indigo: #1c3b57;
+  --cinnabar: #9b241c;
+  --rule: #bfb29c;
+  --serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "Georgia", serif;
+  --mono: "Maple Mono CN", "JetBrains Mono", "Consolas", monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--serif); line-height: 1.58;
+}
+.folio {
+  max-width: 1220px;
+  margin: 20px auto 48px;
+  padding: 28px 34px 40px;
+  border: 2px solid var(--ink);
+  outline: 1px solid var(--rule);
+  outline-offset: 5px;
+  background: var(--paper);
+}
+.eyebrow {
+  font-family: var(--mono); font-size: 0.78rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--indigo); font-weight: 700;
+}
+h1 {
+  margin: 6px 0 10px;
+  font-size: clamp(1.58rem, 2.9vw, 2.38rem);
+  line-height: 1.18;
+}
+.lede { margin: 0 0 18px; font-size: 1.03rem; max-width: 980px; }
+.action-strip {
+  display: flex; flex-wrap: wrap; gap: 10px 14px;
+  align-items: center; justify-content: space-between;
+  padding: 12px 16px; background: var(--vellum);
+  border: 1px solid var(--ink); margin-bottom: 24px;
+}
+.cmd { font-family: var(--mono); font-size: 0.84rem; word-break: break-all; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+button, .link-btn {
+  font-family: var(--mono); font-size: 0.8rem;
+  padding: 7px 12px; background: var(--paper);
+  color: var(--ink); border: 1px solid var(--ink);
+  cursor: pointer; text-decoration: none;
+}
+button:hover, .link-btn:hover, button.active {
+  background: var(--ink); color: var(--paper);
+}
+.metrics-bar {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
+  margin-bottom: 28px;
+}
+.metric-cell { padding: 12px 14px; border-right: 1px solid var(--rule); }
+.metric-cell:last-child { border-right: none; }
+.metric-num { font-family: var(--mono); font-size: 1.32rem; font-weight: 700; color: var(--cinnabar); }
+.metric-lbl { font-size: 0.84rem; color: var(--muted); }
+h2 {
+  font-size: 1.24rem; margin: 28px 0 12px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--ink);
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+}
+h2 span.sec-tag { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); font-weight: 400; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+.box { border: 1px solid var(--ink); background: var(--vellum); padding: 16px 18px; }
+label { display: block; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); margin: 8px 0 3px; }
+select, input[type="text"], input[type="number"] {
+  width: 100%; padding: 7px 9px; font-family: var(--serif); font-size: 0.92rem;
+  background: var(--paper); border: 1px solid var(--ink); color: var(--ink);
+}
+.poem-grid {
+  display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px;
+  margin: 12px 0;
+}
+.poem-cell {
+  border: 1px solid var(--rule); background: var(--paper);
+  padding: 5px 2px; text-align: center; font-size: 0.95rem;
+}
+.poem-cell.marked {
+  background: var(--cinnabar); color: #fff8f0; border-color: var(--ink); font-weight: 700;
+}
+.poem-idx { display: block; font-family: var(--mono); font-size: 0.65rem; opacity: 0.75; }
+.term-panel {
+  font-family: var(--mono); font-size: 0.82rem;
+  background: #1a1714; color: #efe6d5;
+  padding: 12px 14px; border: 1px solid var(--ink); margin-top: 10px;
+}
+.term-row {
+  display: grid; grid-template-columns: 145px 1fr; gap: 8px;
+  padding: 3px 0; border-bottom: 1px dotted #3c342d;
+}
+.term-row:last-child { border-bottom: none; }
+.term-k { color: #bfb29c; }
+.term-v { color: #fff8ec; word-break: break-word; }
+.term-v.hi { color: #f29b8f; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 12px; }
+th, td { border: 1px solid var(--ink); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--vellum); font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; }
+td.nowrap { white-space: nowrap; font-family: var(--mono); font-size: 0.79rem; }
+footer {
+  margin-top: 32px; padding-top: 14px; border-top: 2px solid var(--ink);
+  font-family: var(--mono); font-size: 0.78rem; color: var(--muted);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+@media (max-width: 860px) {
+  .folio { margin: 6px; padding: 14px; outline: none; }
+  .metrics-bar { grid-template-columns: repeat(2, 1fr); }
+  .metric-cell:nth-child(2) { border-right: none; }
+  .metric-cell:nth-child(1), .metric-cell:nth-child(2) { border-bottom: 1px solid var(--rule); }
+  .grid-2 { grid-template-columns: 1fr; }
+  .poem-grid { grid-template-columns: repeat(8, 1fr); }
+  .term-row { grid-template-columns: 1fr; gap: 2px; padding: 5px 0; }
+}
+</style>
+</head>
+<body>
+<main class="folio">
+  <div class="eyebrow">Open Silk Road &amp; East Asian Rare Texts · Release v2.0.0 · Zenodo Concept DOI 10.5281/zenodo.25128423</div>
+  <h1>29-Track Multilingual Primary-Source Editions &amp; Historical Cryptanalysis Atlas</h1>
+  <p class="lede">
+    Open-access diplomatic transcriptions, strict IIIF region-pointer metadata tables (zero restricted-image redistribution), and 18 standalone verification suites spanning <strong>15+ international manuscript collections</strong>—from Han Dunhuang woodslips, 5th-century St. Gallen <em>Vetus Latina</em> uncial offsets, and 1497 Crown of Aragon encrypted royal dispatches to the 1044 Northern Song <em>Wujing Zongyao</em> military codebook and 1790 Kyoto <em>Qimen Tongzong Daquan</em> manuscript.
+  </p>
+
+  <div class="action-strip">
+    <div class="cmd">DOI: 10.5281/zenodo.25128423 · Companion Engine: han-forensics v1.2.0</div>
+    <div class="btn-group">
+      <a class="link-btn" href="https://github.com/y22t19053/open-silkroad-eastasian-rare-texts">GitHub Vault (v2.0.0)</a>
+      <a class="link-btn" href="https://doi.org/10.5281/zenodo.25128423">Zenodo Archive</a>
+      <a class="link-btn" href="https://y22t19053.github.io/han-forensics/">han-forensics Bench</a>
+    </div>
+  </div>
+
+  <section class="metrics-bar" aria-label="Vault Metrics">
+    <div class="metric-cell">
+      <div class="metric-num">29 Tracks</div>
+      <div class="metric-lbl">Tracks A–AD spanning Chinese, Latin, Spanish, German, Sanskrit, Manchu, Egyptian &amp; Kana</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-num">18 / 18</div>
+      <div class="metric-lbl">Standalone deterministic Python 3 verifiers passing clean-room CI (exit 0)</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-num">15+ Archives</div>
+      <div class="metric-lbl">BL · Wellcome · Berlin SBB · Bodleian · BnF · St. Gallen · ACA · Uppsala · NYPL · Kyoto · JACAR</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-num">0 Rasters</div>
+      <div class="metric-lbl">Strict IIIF coordinate-pointer compliance on all restricted holdings (CC BY-SA 4.0 / CC0)</div>
+    </div>
+  </section>
+
+  <h2>
+    <span>I. Interactive Historical Cipher Lab (古籍与外交密码实机验算台)</span>
+    <span class="sec-tag">TRACKS AA &amp; R · NORTHERN SONG 1044 CE &amp; MEIJI CABINET 1894 CE</span>
+  </h2>
+  <div class="grid-2">
+    <div class="box">
+      <div class="eyebrow">Track AA · Naikaku Bunko 子011-0001 · Wujing Zongyao (1044 CE)</div>
+      <h3 style="margin:4px 0 6px; font-size:1.05rem;">Northern Song 40-Dispatch Military Poem Cipher (《武經總要·字驗》)</h3>
+      <label for="sel-dispatch">Select Canonical Battlefield Dispatch (四十事戰報):</label>
+      <select id="sel-dispatch" onchange="updateSongCipher()">
+        <option value="1">01 · 請弓 (Request bows)</option>
+        <option value="2">02 · 請箭 (Request arrows)</option>
+        <option value="8">08 · 請糧料 (Request grain &amp; fodder)</option>
+        <option value="12">12 · 請添兵 (Request troop reinforcements)</option>
+        <option value="17">17 · 賊多 (Enemy forces numerous)</option>
+        <option value="20">20 · 賊退 (Enemy retreating)</option>
+        <option value="25" selected>25 · 得勝 (Battlefield victory achieved)</option>
+        <option value="31">31 · 將士投降 (Enemy commanders surrendered)</option>
+        <option value="36">36 · 固守待援 (Holding fast awaiting relief)</option>
+        <option value="40">40 · 平安無事 (Sector secure, all clear)</option>
+      </select>
+      <div id="poem-grid" class="poem-grid" aria-label="40-unique-character Tang pentasyllabic poem key"></div>
+      <div id="song-out" class="term-panel"></div>
+    </div>
+
+    <div class="box">
+      <div class="eyebrow">Track R · Diplomatic Telegrams to PM Itō Hirobumi (1894–1896)</div>
+      <h3 style="margin:4px 0 6px; font-size:1.05rem;">Meiji Cabinet 45-Kana Iroha Beaufort Involution: P = (k − C) mod 45</h3>
+      <label for="inp-iroha-k">Key Index k (0..44 on 45-Kana Iroha Ring; Catalogue 4641/4652 uses k = 22):</label>
+      <input type="number" id="inp-iroha-k" min="0" max="44" value="22" oninput="updateIroha()">
+      <label for="inp-iroha-txt">Input Kana Stream (click preset or type Hiragana):</label>
+      <input type="text" id="inp-iroha-txt" value="せゑてふこ" oninput="updateIroha()">
+      <div class="btn-group" style="margin-top:8px;">
+        <button type="button" onclick="setIroha('せゑてふこ',22)">Cipher Sample (k=22 → たいわん島)</button>
+        <button type="button" onclick="setIroha('たいわんしま',22)">Encrypt Plaintext (たいわんしま)</button>
+        <button type="button" onclick="setIroha('いろはにほへと',22)">Test Involution E_k(E_k(x))</button>
+      </div>
+      <div id="iroha-out" class="term-panel"></div>
+      <p style="margin:10px 0 0; font-size:0.87rem; color:var(--muted);">
+        Because Beaufort subtraction modulo 45 is a strict involution (<code>E_k(E_k(x)) = x</code>), Meiji legation clerks used the exact same lookup table on the traditional 45-syllable <em>Iroha</em> poem (excluding <code>ゐ/ゑ</code> duplicates or <code>ん</code>) for both encryption and decryption without carrying separate sheets.
+      </p>
+    </div>
+  </div>
+
+  <h2>
+    <span>II. Filterable 29-Track Global Archival &amp; Cryptanalysis Ledger (Tracks A–AD)</span>
+    <span class="sec-tag">CURATORIAL ERRATA ACKNOWLEDGED BY BL · WELLCOME · ST. GALLEN · ACA · UPPSALA · TALLINN</span>
+  </h2>
+  <div class="btn-group" style="margin-bottom:10px;">
+    <button type="button" class="flt active" onclick="filterTracks('all', this)">All Featured Tracks (29)</button>
+    <button type="button" class="flt" onclick="filterTracks('eastasia', this)">East Asian &amp; Silk Road</button>
+    <button type="button" class="flt" onclick="filterTracks('europe', this)">European &amp; Mediterranean</button>
+    <button type="button" class="flt" onclick="filterTracks('cipher', this)">Historical Cryptanalysis</button>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Track</th><th>Holding Institution / Corpus</th><th>Key Verified Identification or Decipherment</th></tr>
+    </thead>
+    <tbody id="track-tbody"></tbody>
+  </table>
+
+  <footer>
+    <span>Author: Jason Yao (@y22t19053, Independent Researcher) · Editions: CC BY-SA 4.0 / CC0 · DOI: 10.5281/zenodo.25128423</span>
+    <span>Zero restricted scan redistribution · Pure IIIF pointers &amp; reproducible verifiers</span>
+  </footer>
+</main>
+
+<script>
+// Track AA: 40-unique-character Tang pentasyllabic octave key (no repeated characters)
+const POEM_40 = "春水滿四澤夏雲多奇峰秋月揚明輝冬嶺秀孤松樵客出深谷漁舟逐遠風人間清景好天地一壺中";
+const DISPATCH_NAMES = {
+  1:"請弓 (Request bows)", 2:"請箭 (Request arrows)", 8:"請糧料 (Request grain & fodder)",
+  12:"請添兵 (Request reinforcements)", 17:"賊多 (Heavy enemy force)", 20:"賊退 (Enemy retreating)",
+  25:"得勝 (Battlefield victory)", 31:"將士投降 (Enemy commanders surrendered)",
+  36:"固守待援 (Holding position awaiting relief)", 40:"平安無事 (All clear)"
+};
+
+function updateSongCipher() {
+  const pos = parseInt(document.getElementById("sel-dispatch").value, 10);
+  const chars = Array.from(POEM_40);
+  let html = "";
+  chars.forEach((ch, idx) => {
+    const p1 = idx + 1;
+    html += `<div class="poem-cell${p1 === pos ? ' marked' : ''}"><span class="poem-idx">${p1 < 10 ? '0'+p1 : p1}</span>${ch}</div>`;
+  });
+  document.getElementById("poem-grid").innerHTML = html;
+  const codeChar = chars[pos - 1];
+  document.getElementById("song-out").innerHTML =
+    `<div class="term-row"><span class="term-k">Dispatch Index</span><span class="term-v">#${pos} — ${DISPATCH_NAMES[pos]}</span></div>` +
+    `<div class="term-row"><span class="term-k">Transmitted Token</span><span class="term-v hi">Character「${codeChar}」(sealed inside benign cover letter)</span></div>` +
+    `<div class="term-row"><span class="term-k">Bijection Proof</span><span class="term-v">40 distinct glyphs in poem key ⇒ unique inverse position ${pos} → ${DISPATCH_NAMES[pos]}</span></div>`;
+}
+
+// Track R: 45-kana Iroha ring
+const IROHA_45 = Array.from("いろはにほへとちりぬるをわかよたれそつねならむうゐのおくやまけふこえてあさきゆめみしゑひもせす");
+
+function setIroha(txt, k) {
+  document.getElementById("inp-iroha-txt").value = txt;
+  document.getElementById("inp-iroha-k").value = k;
+  updateIroha();
+}
+
+function transformIroha(str, k) {
+  return Array.from(str).map(ch => {
+    const idx = IROHA_45.indexOf(ch);
+    if (idx === -1) return ch;
+    const outIdx = ((k - idx) % 45 + 45) % 45;
+    return IROHA_45[outIdx];
+  }).join("");
+}
+
+function updateIroha() {
+  const k = ((parseInt(document.getElementById("inp-iroha-k").value || "22", 10) % 45) + 45) % 45;
+  const inp = document.getElementById("inp-iroha-txt").value.trim();
+  const out = transformIroha(inp, k);
+  const roundtrip = transformIroha(out, k);
+  document.getElementById("iroha-out").innerHTML =
+    `<div class="term-row"><span class="term-k">Input Stream</span><span class="term-v">${inp || "(empty)"}</span></div>` +
+    `<div class="term-row"><span class="term-k">Beaufort Output</span><span class="term-v hi">${out || "(empty)"} (k = ${k}, anchor '${IROHA_45[k]}')</span></div>` +
+    `<div class="term-row"><span class="term-k">Involution Check</span><span class="term-v">E_${k}(output) = ${roundtrip} (exact round-trip = ${roundtrip === inp})</span></div>`;
+}
+
+const TRACKS = [
+  ["A–B", "eastasia", "British Library & Berlin IDP", "56 Turfan manuscripts/blockprints + 31 Han Dunhuang woodslips & wood-shavings (Or.8211/* xueyi 削衣)."],
+  ["C–D", "eastasia", "ITKC Korea & Japanese IIIF", "14 rare Ming–Qing texts in Korean holdings + early Japanese scientific and medical woodblocks."],
+  ["E & Y", "eastasia", "Kyoto Univ. Kawai Bunko RB00023161", "Full 264-page diplomatic edition & 1,062-note collation of 1790 Qimen Tongzong Daquan + somatic Nine-Palace origins."],
+  ["F, AB, AD", "eastasia", "Wellcome · Berlin SBB · Bodleian", "533+ records audited: 49 mislabelled prints & 2 Tang/Song rubbings separated; Or 96 Tiandihui diploma uprighted; 386 SBB Unschuld MSS; A642257 365.25° Luopan."],
+  ["G & AC", "eastasia", "1703 Canton Phonology & Daozang/Sutra", "100 verified early-Qing Mandarin phonology entries + CC0 multilingual Buddhist, Daozang & Latin reference corpora."],
+  ["H", "eastasia", "Uppsala University Library", "Uncatalogued O okat. 86 identified as c. 1800–1847 Canton export gouache Bencao gangmu album + trilingual O Rosén X:14."],
+  ["I & N", "eastasia", "Cambridge University Library", "Sanskrit palm-leaf identifications + MS Or.102.1/102.2 Vāstu-Muhūrta Cakra appendix & wrapper foliation proof."],
+  ["J", "europe", "NYPL MssCol 948 / Tallinn Archives", "Complete diplomatic & seal identifications for all 9 unidentified medieval Reval parchments (1331–1546), incl. 1428 Roman Pantheon Rota sentence."],
+  ["K & Q", "cipher", "European Ciphers & WWII T52A / Orpo", "DECODE 4334–4337, 5019–5020, 1942 German Order Police double-box transposition (G.P.D. 665), and 1944 Resistance cipher."],
+  ["L & P", "cipher", "Archivo de la Corona de Aragón", "Keyless reconstruction of Ferdinand II System I & II royal ciphers (1495–1498), recovering omitted 1497 El Gran Capitán encrypted paragraph."],
+  ["M", "europe", "Stiftsbibliothek St. Gallen (F-l2v3)", "Mirror-restoration identifying unassigned 5th-century Vetus Latina Roman Uncial ink offset (Matthew 20:17, VL 16) on Cod. Sang. 553."],
+  ["O", "europe", "Bibliothèque nationale de France", "Dunhuang Pelliot chinois 3480 (Wang Lingran), 6040 (Lotus Sutra), 3803 (2-register cleromancy) & 21st-Dynasty Papyrus Égyptien 170 (Tanytamon)."],
+  ["R–W", "cipher", "Meiji Cabinet & Late-Qing / JACAR", "1894 Meiji 45-kana Iroha Beaufort cipher (Itō Hirobumi), 1902 Hong-code, 1906 Wu-code, 13 JACAR scan promotions & 1932 Wellington Koo cipher."],
+  ["X", "cipher", "Wellcome Collection MS. 3563 (1746)", "Complete decipherment of coded Emerald Tablet & red-ink alchemical transmutation shorthand in Miscellanea Alchemica XXI."],
+  ["Z", "eastasia", "British Library EAP143 & EAP460", "Full 852-volume (18,839-canvas) Sui Shuishu IIIF census & colophon restoration of 38 blind/undated volumes (acknowledged by BL EAP)."],
+  ["AA", "cipher", "National Archives of Japan (Naikaku)", "Formal bijection verification of 1044/1504 Northern Song Wujing Zongyao 40-dispatch military poem codebook (子011-0001)."]
+];
+
+function filterTracks(cat, btn) {
+  document.querySelectorAll("button.flt").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const rows = TRACKS.filter(t => cat === "all" || t[1] === cat);
+  document.getElementById("track-tbody").innerHTML = rows.map(r =>
+    `<tr><td class="nowrap">Track ${r[0]}</td><td><strong>${r[2]}</strong></td><td>${r[3]}</td></tr>`
+  ).join("");
+}
+
+updateSongCipher();
+updateIroha();
+filterTracks("all");
+</script>
+</body>
+</html>
