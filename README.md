@@ -7,6 +7,12 @@
 **License:** CC BY 4.0 (Data & Editions) / MIT (OpenCV & IIIF Scripts)  
 **Permanent DOI:** [10.5281/zenodo.25128423](https://doi.org/10.5281/zenodo.25128423) (Concept — always resolves to latest release) / [10.5281/zenodo.25128424](https://doi.org/10.5281/zenodo.25128424) (v1.0.1) / [10.5281/zenodo.25130547](https://doi.org/10.5281/zenodo.25130547) (v1.1.0) / [10.5281/zenodo.25134280](https://doi.org/10.5281/zenodo.25134280) (v1.2.0) / [10.5281/zenodo.25145237](https://doi.org/10.5281/zenodo.25145237) (v1.3.0) / [10.5281/zenodo.25148783](https://doi.org/10.5281/zenodo.25148783) (v1.4.0) / [10.5281/zenodo.25159707](https://doi.org/10.5281/zenodo.25159707) (v1.5.0)
 
+## 初衷与方法 · Why This Exists
+
+海外图书馆数以万计的中文与东亚写本早已被扫成高清图像，却因编目盲区长期贴着“年代未详、未定名”的标签沉睡库房。本项目走一条“小而美”的路子：用轻量代码与多模态脚本承担拉图、粗筛与全文检索的苦力，再逐字回到原刻本与印记做铁证对校，存疑处宁缺毋滥；所有考证直接化作馆员五分钟即可核实入库的编目勘误表与开源复核工具，让流散异国的无名手稿早日复世，也为古籍研究者省去重复探路的脚力。
+
+Tens of thousands of Chinese and East Asian manuscripts sit digitized in overseas libraries under "Uncatalogued" or "Undated" labels—caught in the gap between Western cataloguing systems and classical philology. We keep our approach small, open, and verifiable: lightweight scripts and multimodal tools handle the heavy lifting of IIIF retrieval and candidate search, while every identification is clinched word-for-word against printed primary editions, leaving genuine uncertainties unmarked rather than guessed. Instead of locking findings behind slow journal queues, we ship curator-ready cataloguing tables, single-focus diagnostic crops, and reproducible open-source tools—so nameless overseas manuscripts return to light and fellow researchers can build straight from verified ground.
+
 ## Overview
 An open-source philological, codicological, and computer-vision forensics repository dedicated to first-hand discoveries, cross-shelfmark joins, and systematic metadata errata across fourteen public international digital archives (no login required, 100% reproducible via IIIF / OpenAPI):
 
