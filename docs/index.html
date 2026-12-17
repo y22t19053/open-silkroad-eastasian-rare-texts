@@ -193,16 +193,16 @@ footer {
       <h3 style="margin:4px 0 6px; font-size:1.05rem;">Meiji Cabinet 45-Kana Iroha Beaufort Involution: P = (k − C) mod 45</h3>
       <label for="inp-iroha-k">Key Index k (0..44 on 45-Kana Iroha Ring; Catalogue 4641/4652 uses k = 22):</label>
       <input type="number" id="inp-iroha-k" min="0" max="44" value="22" oninput="updateIroha()">
-      <label for="inp-iroha-txt">Input Kana Stream (click preset or type Hiragana):</label>
-      <input type="text" id="inp-iroha-txt" value="せゑてふこ" oninput="updateIroha()">
+      <label for="inp-iroha-txt">Input Katakana Stream (12 Feb 1895 Inoue Kaoru → PM Itō Hirobumi, Cat. 4641):</label>
+      <input type="text" id="inp-iroha-txt" value="ネツウケソムヲヲケホシ" oninput="updateIroha()">
       <div class="btn-group" style="margin-top:8px;">
-        <button type="button" onclick="setIroha('せゑてふこ',22)">Cipher Sample (k=22 → たいわん島)</button>
-        <button type="button" onclick="setIroha('たいわんしま',22)">Encrypt Plaintext (たいわんしま)</button>
-        <button type="button" onclick="setIroha('いろはにほへと',22)">Test Involution E_k(E_k(x))</button>
+        <button type="button" onclick="setIroha('ネツウケソムヲヲケホシ',22)">1895 Cipher (→ ニホンシヘイヲヲシツケ)</button>
+        <button type="button" onclick="setIroha('テウセンノリエキヲノミハカル',22)">Encrypt Plaintext (朝鮮ノ利益ヲノミ計ル)</button>
+        <button type="button" onclick="setIroha('イロハニホヘトチリヌルヲ',22)">Test Fixed Point ヲ (index 11)</button>
       </div>
       <div id="iroha-out" class="term-panel"></div>
       <p style="margin:10px 0 0; font-size:0.87rem; color:var(--muted);">
-        Because Beaufort subtraction modulo 45 is a strict involution (<code>E_k(E_k(x)) = x</code>), Meiji legation clerks used the exact same lookup table on the traditional 45-syllable <em>Iroha</em> poem (excluding <code>ゐ/ゑ</code> duplicates or <code>ん</code>) for both encryption and decryption without carrying separate sheets.
+        Because Beaufort reflection <code>P + C ≡ 22 (mod 45)</code> is a strict involution (<code>E_k(E_k(x)) = x</code>, fixed point <code>ヲ</code> at index 11), Meiji legation clerks used one 45-katakana telegraph ring (omitting <code>ヰ/オ/ヱ</code>, appending <code>ン</code>) to recover passages omitted from the 1936 printed <em>Hisho ruisan</em>.
       </p>
     </div>
   </div>
@@ -256,8 +256,8 @@ function updateSongCipher() {
     `<div class="term-row"><span class="term-k">Bijection Proof</span><span class="term-v">40 distinct glyphs in poem key ⇒ unique inverse position ${pos} → ${DISPATCH_NAMES[pos]}</span></div>`;
 }
 
-// Track R: 45-kana Iroha ring
-const IROHA_45 = Array.from("いろはにほへとちりぬるをわかよたれそつねならむうゐのおくやまけふこえてあさきゆめみしゑひもせす");
+// Track R: Exact 45-katakana Meiji telegraphic Iroha ring (Catalogue 4641 & 4652, fixed point ヲ at index 11)
+const IROHA_45 = Array.from("イロハニホヘトチリヌルヲワカヨタレソツネナラムウノクヤマケフコエテアサキユメミシヒモセスン");
 
 function setIroha(txt, k) {
   document.getElementById("inp-iroha-txt").value = txt;
