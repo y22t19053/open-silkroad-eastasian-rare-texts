@@ -1,0 +1,15 @@
+{
+  "title": "Open Silk Road, East Asian & European Rare Texts and Historical Ciphers Corpus (v2.0.0): Full Public-Domain Manuscript Vault, Four-Archive Five-Arts Forensics, and Historical Cryptanalysis",
+  "version": "2.0.0",
+  "upload_type": "dataset",
+  "publication_date": "2026-12-17",
+  "license": "cc-by-sa-4.0",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Yao, Jason",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "Open-source philological, codicological, Five-Arts (山医命相卜) pure-manuscript forensics, Sui-script (Shuishu) IIIF empirical attestation, and historical cryptanalysis corpus spanning 28 tracks across 18+ international digital archives (CC BY-SA 4.0 / CC0-1.0)."
+}

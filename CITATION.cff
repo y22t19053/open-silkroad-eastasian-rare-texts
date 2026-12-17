@@ -5,12 +5,12 @@ authors:
     given-names: "Jason"
     affiliation: "Independent Researcher"
 title: "Open Silk Road, East Asian & European Rare Texts and Historical Ciphers Corpus: IIIF Forensics, Paleographic Identifications, Astronomical Dating, and Keyless Cryptanalysis"
-version: 1.5.0
-date-released: 2026-12-13
+version: 2.0.0
+date-released: 2026-12-17
 doi: "10.5281/zenodo.25128423"
 url: "https://doi.org/10.5281/zenodo.25128423"
 repository-code: "https://github.com/y22t19053/open-silkroad-eastasian-rare-texts"
-license: CC-BY-4.0
+license: CC-BY-SA-4.0
 keywords:
   - Dunhuang
   - Khara-Khoto

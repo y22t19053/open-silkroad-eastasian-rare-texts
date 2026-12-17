@@ -19,10 +19,7 @@ import random
 import sys
 from typing import Dict, List, Optional, Sequence, Tuple
 
-
-# ============================================================================
 # 1. ARCHIVAL CORPUS METADATA & PRIMARY PDF SHA-256 DIGESTS
-# ============================================================================
 
 ARCHIVAL_PDFS: Dict[str, Tuple[int, str, str]] = {
     "SSID-12447205_晚清國際會議檔案_1_part_02.pdf": (
@@ -52,10 +49,7 @@ ARCHIVAL_PDFS: Dict[str, Tuple[int, str, str]] = {
     ),
 }
 
-
-# ============================================================================
 # 2. PRIMARY ARCHIVAL CIPHERTEXT TRANSCRIPTIONS (AS WRITTEN ON CABLE FORMS)
-# ============================================================================
 
 # Catalogue 7149: Wu Tingfang (Washington -> Waiwupu Peking), received 24 Jan 1909
 # Vol. 7, part 8, PDF p. 44 (printed p. 3928), Control 31, Receipt 壹字七十號
@@ -145,10 +139,7 @@ OFFICIAL_QUOTE_7157_FIRST65: str = (
     "籌備應議事宜切盼貴國派員與會等情查農學會宗旨在闢荒興利應否派員乞"
 )
 
-
-# ============================================================================
 # 3. SELF-CONTAINED STANDARD CTC & 1902 WAIWUBU HONG CODEBOOK (洪密) ANCHORS
-# ============================================================================
 
 # Standard Public Chinese Telegraph Code (新編電報新編 / kTaiwanTelegraph) entries
 # required for Catalogue 7149 + clear codebook indicators + negative control sampling
@@ -345,7 +336,6 @@ REFERENCE_DIPLOMATIC_CORPUS: Tuple[str, ...] = (
     "切盼貴國派員與會等情查農學會宗旨在闢荒興利應否派員乞電示咨部酌奪見復",
 )
 
-
 def unpack_5digit_to_4digit(groups: Sequence[str], trailing_zero_pad: int = 0) -> List[str]:
     """Concatenate row-wise cable groups, verify and strip trailing zero padding, and slice into 4-digit codes."""
     stream = "".join(groups)
@@ -357,14 +347,12 @@ def unpack_5digit_to_4digit(groups: Sequence[str], trailing_zero_pad: int = 0) -
     assert len(stream) % 4 == 0, f"Unpadded digit stream length {len(stream)} is not divisible by 4"
     return [stream[i : i + 4] for i in range(0, len(stream), 4)]
 
-
 def build_reference_bigrams() -> set:
     bigrams = set()
     for doc in REFERENCE_DIPLOMATIC_CORPUS:
         for i in range(len(doc) - 1):
             bigrams.add(doc[i : i + 2])
     return bigrams
-
 
 def permutation_z_score(
     codes_4d: Sequence[str],
@@ -408,7 +396,6 @@ def permutation_z_score(
     z = (obs_hits - mean) / sd
     return obs_hits, total_pairs, mean, sd, max(null_counts), z
 
-
 def verify_repacking_geometry_and_falsify_mechanism_b() -> None:
     print("1. VERIFYING MECHANISM A (4x5 = 5x4 INTERNATIONAL CABLE REPACKING) & FALSIFYING MECHANISM B")
     # Every 20-digit row (four 5-digit cable groups) equals five 4-digit Chinese codes.
@@ -443,7 +430,6 @@ def verify_repacking_geometry_and_falsify_mechanism_b() -> None:
             hits = sum(1 for a, b in zip(dec, dec[1:]) if a and b and (a + b) in bigrams)
             assert hits == 0, f"Mechanism B unexpectedly produced bigram hit on {label} drop d{drop_pos}"
     print("   [PASS] Mechanism B (dropping any digit position d0..d4) exhaustively falsified (0 bigram hits across all positions).")
-
 
 def verify_hong_radical_offset_law() -> None:
     print("\n2. VERIFYING 1902 WAIWUBU HONG CODEBOOK (洪密) RADICAL-PERMUTATION & INTRA-RADICAL OFFSET LAW")
@@ -490,7 +476,6 @@ def verify_hong_radical_offset_law() -> None:
         f"adj_same_radical A={frac_a:.3f} (null {mean_a:.4f} +- {sd_a:.4f}, Z={z_a:.2f} sigma), "
         f"intra-radical CTC monotonicity B={frac_b:.3f} ({mono_pairs}/{same_rad_pairs})."
     )
-
 
 def verify_all_telegrams() -> None:
     print("\n3. VERIFYING ALL FIVE TARGET 5-DIGIT LEGATION CIPHERS + SIBLING TELEGRAM 2199")
@@ -633,7 +618,6 @@ def verify_all_telegrams() -> None:
     print(f"   [PASS] Catalogue 7157 (Paris, Hong): 71/71 (100.0%) -> {plain_7157}")
     print(f"          Unemended bigram coherence: {hits}/{pairs} hits (null {mu:.4f} +- {sd:.4f}, max={mx}) -> Z = {z7157:.2f} sigma")
 
-
 def main() -> int:
     print("============================================================================")
     print("QING 1907-1909 FIVE-DIGIT LEGATION CIPHERS VERIFICATION SUITE")
@@ -651,7 +635,6 @@ def main() -> int:
 
     print("\nALL DETERMINISTIC CRYPTOGRAPHIC, PALEOGRAPHIC & >10-SIGMA CHECKS PASSED (EXIT 0).")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

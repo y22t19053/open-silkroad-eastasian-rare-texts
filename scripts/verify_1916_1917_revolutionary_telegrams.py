@@ -4,23 +4,16 @@
 Deterministic Cryptanalytic & Philological Verification Suite:
 Sun Yat-sen & Huang Xing's 1916-1917 Intercepted Revolutionary Cipher Corpus
 (gongmi1916, rongmi1916, sunintercepts 1916-1917, huangxing 1916)
-
 Author: Jason Yao, Independent Researcher <jason.yao@users.noreply.github.com>
 Date: 2026-12-13
 License: CC BY 4.0
 """
-
 import math
 import random
 import statistics
 import sys
 from collections import Counter
-
-
-# ==============================================================================
 # 1. EMBEDDED REFERENCE TABLES & PERIOD CIPHER MECHANISMS
-# ==============================================================================
-
 CTC = {
     "0001": "一", "0003": "七", "0005": "三", "0006": "上", "0007": "下",
     "0008": "不", "0011": "且", "0013": "世", "0016": "丢", "0017": "並",
@@ -161,7 +154,6 @@ CTC = {
     "7812": "黎", "7815": "黑", "7820": "點", "7825": "黨", "7871": "齊",
     "8338": "岊", "8705": "煙", "9113": "蓷", "9120": "薾", "9414": "随",
 }
-
 NON_CORE_RARE = {
     "丢", "伋", "倥", "倅", "儿", "凌", "卵", "圉", "圩", "奡", "妄",
     "孰", "巷", "廖", "憯", "戸", "徂", "攴", "斌", "朞", "椰", "樨",
@@ -170,35 +162,26 @@ NON_CORE_RARE = {
     "岊", "随",
 }
 CORE_CODES = {int(k) for k, v in CTC.items() if v not in NON_CORE_RARE}
-
 GONGMI_PHI = [9, 7, 6, 1, 4, 0, 5, 2, 8, 3]
 GONGMI_PHI_INV = [GONGMI_PHI.index(d) for d in range(10)]
-
 RONGMI_THOU = [0, 1, 2, 3, 4, 5, 6, 7, 9, 0]
 RONGMI_HUND = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 RONGMI_TENS = [0, 1, 9, 8, 2, 7, 6, 5, 4, 3]
 RONGMI_UNIT = [9, 8, 0, 1, 7, 2, 3, 4, 5, 6]
-
 CHENMI_PAGES = [n for n in range(99, 10, -1) if n % 10 != 0]
 CHENMI_PAGE_MAP = {f"{w:02d}": idx for idx, w in enumerate(CHENMI_PAGES)}
 CHENMI_TENS = [3, 9, 8, 7, 1, 0, 2, 6, 4, 5]
 CHENMI_UNIT = [1, 9, 5, 4, 3, 2, 6, 7, 8, 10]
-
 QIANMI_COL = [6, 7, 3, 2, 8, 0, 4, 9, 5, 1]
 QIANMI_ROW = [7, 6, 2, 1, 4, 9, 3, 8, 10, 5]
-
 GAIMUSHO_DEC_THOU = {9: 9, 8: 6, 7: 7, 6: 8, 5: 0, 4: 1, 3: 2, 2: 3, 1: 4, 0: 5}
 GAIMUSHO_DEC_HUND = {9: 0, 8: 1, 7: 2, 6: 3, 5: 4, 4: 5, 3: 6, 2: 7, 1: 8, 0: 9}
 GAIMUSHO_DEC_TENS = {9: 4, 8: 8, 7: 3, 6: 7, 5: 2, 4: 6, 3: 1, 2: 5, 1: 0, 0: 9}
 GAIMUSHO_DEC_UNIT = {9: 0, 8: 5, 7: 6, 6: 3, 5: 8, 4: 4, 3: 7, 2: 2, 1: 1, 0: 9}
-
-
 def decode_gongmi(c4: str) -> int:
     d0, d1, d2, d3 = (int(ch) for ch in c4)
     norm = d0 * 1000 + d1 * 100 + GONGMI_PHI[d2] * 10 + d3
     return (9000 - norm) % 10000
-
-
 def encode_gongmi(p: int) -> str:
     norm = (9000 - p) % 10000
     d0 = (norm // 1000) % 10
@@ -206,8 +189,6 @@ def encode_gongmi(p: int) -> str:
     d2 = GONGMI_PHI_INV[(norm // 10) % 10]
     d3 = norm % 10
     return f"{d0}{d1}{d2}{d3}"
-
-
 def decode_rongmi(c4: str) -> int:
     d0, d1, d2, d3 = (int(ch) for ch in c4)
     sub = (
@@ -217,8 +198,6 @@ def decode_rongmi(c4: str) -> int:
         + RONGMI_UNIT[d3]
     )
     return (sub + 901) % 10000
-
-
 def decode_chenmi(c4: str):
     pg = CHENMI_PAGE_MAP.get(c4[:2])
     if pg is None:
@@ -226,15 +205,11 @@ def decode_chenmi(c4: str):
     t = CHENMI_TENS[int(c4[2])]
     u = CHENMI_UNIT[int(c4[3])]
     return (pg * 100 + t * 10 + u) % 10000
-
-
 def decode_qianmi(c4: str) -> int:
     pg = (int(c4[:2]) - 11) % 100
     c = QIANMI_COL[int(c4[2])]
     r = QIANMI_ROW[int(c4[3])]
     return (pg * 100 + c * 10 + r) % 10000
-
-
 def decode_gaimusho(c4: str) -> int:
     d0, d1, d2, d3 = (int(ch) for ch in c4)
     return (
@@ -243,16 +218,10 @@ def decode_gaimusho(c4: str) -> int:
         + GAIMUSHO_DEC_TENS[d2] * 10
         + GAIMUSHO_DEC_UNIT[d3]
     )
-
-
-# ==============================================================================
 # 2. SUITE 1: >10-SIGMA KEY VERIFICATION & PHILOLOGICAL EMENDATION PROOFS
 #    ACROSS GONGMI (共密) AND RONGMI (容密)
-# ==============================================================================
-
 def verify_gongmi_and_rongmi():
     print("[Suite 1] Verifying Gongmi (共密) & Rongmi (容密) >10-sigma controls and 1-edit restorations...")
-
     # Verbatim Gongmi N18 (11 June 1916, Huang Xing -> Shanghai, 62 groups)
     n18_cipher = (
         "3466 1857 7135 1188 5902 3633 2826 7250 6620 2727 8696 8225 5964 1115 "
@@ -287,9 +256,7 @@ def verify_gongmi_and_rongmi():
         "xapizazuru qojipanejo tayelaxama koqabojifu xayokatuxo zimucuzahu"
     ).replace(" ", "")
     f0506_syls = [f0506_raw[i:i+2] for i in range(0, len(f0506_raw), 2)]
-
     rng = random.Random(20261213)
-
     # 1A. Gongmi N18 >10-sigma shuffled-digit Monte Carlo control (N = 500 trials)
     n18_plain = [decode_gongmi(g) for g in n18_cipher]
     n18_text = "".join(CTC.get(f"{p:04d}", "□") for p in n18_plain)
@@ -304,7 +271,6 @@ def verify_gongmi_and_rongmi():
         null_g.append(sum(1 for g in groups if decode_gongmi(g) in CORE_CODES))
     mu_g, sd_g = statistics.mean(null_g), statistics.pstdev(null_g)
     z_gongmi = (n18_hits - mu_g) / sd_g
-
     # 1B. Rongmi N14 >10-sigma shuffled-digit Monte Carlo control (N = 500 trials)
     n14_plain = [decode_rongmi(g) for g in n14_cipher]
     n14_text = "".join(CTC.get(f"{p:04d}", "□") for p in n14_plain)
@@ -319,7 +285,6 @@ def verify_gongmi_and_rongmi():
         null_r.append(sum(1 for g in groups if decode_rongmi(g) in CORE_CODES))
     mu_r, sd_r = statistics.mean(null_r), statistics.pstdev(null_r)
     z_rongmi = (n14_hits - mu_r) / sd_r
-
     # 1C. Sun Yat-sen <-> Dai Jitao March 1917 >10-sigma shuffled-syllable control (N = 500 trials)
     m17_codes = [m17_tbl[f0506_syls[i]] * 100 + m17_tbl[f0506_syls[i+1]] for i in range(0, len(f0506_syls), 2)]
     m17_text = "".join(CTC.get(f"{p:04d}", "□") for p in m17_codes)
@@ -333,12 +298,10 @@ def verify_gongmi_and_rongmi():
         null_m17.append(sum(1 for p in codes if p in CORE_CODES))
     mu_m17, sd_m17 = statistics.mean(null_m17), statistics.pstdev(null_m17)
     z_m17 = (m17_hits - mu_m17) / sd_m17
-
     print(f"  Gongmi N18 core hits : {n18_hits}/{len(n18_cipher)} vs null {mu_g:.2f} +/- {sd_g:.2f} -> z = +{z_gongmi:.2f} sigma")
     print(f"  Rongmi N14 core hits : {n14_hits}/{len(n14_cipher)} vs null {mu_r:.2f} +/- {sd_r:.2f} -> z = +{z_rongmi:.2f} sigma")
     print(f"  Mar 1917 0506 hits   : {m17_hits}/{len(m17_codes)} vs null {mu_m17:.2f} +/- {sd_m17:.2f} -> z = +{z_m17:.2f} sigma")
     assert z_gongmi > 15.0 and z_rongmi > 15.0 and z_m17 > 12.0
-
     # 1D. Primary JACAR Scan Re-Reads (11 exact ok upgrades across N02, N08, N12) + Non-Overlapping Restorations
     rongmi_scan_ok_upgrades = [
         ("N02", 21, "3249", "2249", "3127", "法", "p.8R S2C5R3-6 二二四九 (機鎗正設法)"),
@@ -360,7 +323,6 @@ def verify_gongmi_and_rongmi():
     assert (85 + 6) / 93.0 > 0.95  # N02: 85/93 (91.4%) -> 91/93 (97.8% COMPLETE)
     assert (45 + 1) / 46.0 == 1.0  # N08: 45/46 (97.8%) -> 46/46 (100.0% COMPLETE)
     assert (78 + 4) / 82.0 == 1.0  # N12: 78/82 (95.1%) -> 82/82 (100.0% COMPLETE)
-
     gongmi_fixes = [
         ("N17", 42,  "5649", "6549", "adj-swap01", "2451", "斷", "速請黎公斷行"),
         ("N23", 15,  "8271", "8371", "1-digit",    "0679", "吉", "青木、有吉 [有吉明]"),
@@ -389,7 +351,6 @@ def verify_gongmi_and_rongmi():
             assert sum(a != b for a, b in zip(wc, fc)) == 1
         elif et == "adj-swap01":
             assert wc[0] == fc[1] and wc[1] == fc[0] and wc[2:] == fc[2:]
-
     rongmi_fixes = [
         ("N19b", 132,"1104", "8104", "1-digit",    "0008", "不", "不得借款於北政府"),
         ("N21",  51, "5915", "5925", "1-digit",    "6893", "銃", "銃附革具"),
@@ -425,21 +386,13 @@ def verify_gongmi_and_rongmi():
             assert wc == fc
         elif et == "1-digit":
             assert sum(a != b for a, b in zip(wc, fc)) == 1
-
     print(f"  Verified {len(rongmi_scan_ok_upgrades)} JACAR primary-scan ok promotions (N02->97.8%, N08->100%, N12->100%), {len(gongmi_fixes)} Gongmi & {len(rongmi_fixes)} Rongmi non-overlapping restorations.")
-
-
-# ==============================================================================
 # 3. SUITE 2: TARGET 1A — UNREAD GONGMI TELEGRAM N07 (JACAR B03050089200 p. 46)
 #    COMPLETE 84-DIGIT ARCHIVAL RECOVERY, STRUCTURAL EXCLUSION & UNICITY PROOF
-# ==============================================================================
-
 def verify_n07_archival_and_unicity():
     print("\n[Suite 2] Verifying N07 (JACAR B03050089200 p. 46) 2-sheet recovery & algebraic/unicity bounds...")
-
     sheet1_cols = ["0364137832", "3064763278", "4840020730", "2648507501", "0484512110"]
     sheet2_cols = ["5228813278", "5502197973", "3750553657", "0280"]
-
     stream = "".join(sheet1_cols + sheet2_cols)
     assert len(stream) == 84 and len(stream) % 4 == 0
     groups = [stream[4*i:4*i+4] for i in range(21)]
@@ -447,17 +400,14 @@ def verify_n07_archival_and_unicity():
     cipher = groups[2:]
     assert len(cipher) == 19
     assert cipher[2] == "3278" and cipher[12] == "3278"
-
     def gongmi_rev_order(c4: str) -> int:
         sub = (9000 - int(c4)) % 10000
         d0, d1, d2, d3 = (sub // 1000) % 10, (sub // 100) % 10, (sub // 10) % 10, sub % 10
         return d0 * 1000 + d1 * 100 + GONGMI_PHI[d2] * 10 + d3
-
     def gongmi_inv_phi(c4: str) -> int:
         d0, d1, d2, d3 = (int(ch) for ch in c4)
         norm = d0 * 1000 + d1 * 100 + GONGMI_PHI_INV[d2] * 10 + d3
         return (9000 - norm) % 10000
-
     candidate_models = {
         "clair": lambda c: int(c),
         "gongmi_C51": decode_gongmi,
@@ -478,7 +428,6 @@ def verify_n07_archival_and_unicity():
             max_known_hits = hits
     p_core = len(CORE_CODES) / 10000.0
     assert max_known_hits <= 4, f"Unexpectedly high hit count: {max_known_hits}"
-
     best_add = max(
         sum(1 for g in cipher if (int(g) + k) % 10000 in CORE_CODES)
         for k in range(10000)
@@ -501,26 +450,18 @@ def verify_n07_archival_and_unicity():
     mu_ext, sd_ext = statistics.mean(null_extremes), max(statistics.pstdev(null_extremes), 0.6)
     assert abs(best_add - mu_ext) < 3.0 * sd_ext and abs(best_sub - mu_ext) < 3.0 * sd_ext
     assert best_add <= 9 and best_sub <= 9
-
     key_bits = math.log2(81.0) + 2.0 * math.lgamma(11) / math.log(2.0)
     redundancy_per_group = 1.89
     unicity_groups = key_bits / redundancy_per_group
     assert unicity_groups > 25.0 > len(cipher)
-
     print(f"  N07 complete recovery : 21 groups (2 prefix + 19 cipher), G3 == G13 == 3278 across Sheet 1->2")
     print(f"  Known/variant models  : max core hits = {max_known_hits}/19 (expected noise = {19*p_core:.2f}/19)")
     print(f"  All 20,000 +/-K keys  : max add = {best_add}/19, max sub = {best_sub}/19 (shuffled null extreme = {mu_ext:.2f} +/- {sd_ext:.2f}; true wire >= 17/19)")
     print(f"  Mingmi key entropy    : {key_bits:.2f} bits -> unicity distance N0 = {unicity_groups:.1f} groups > 19 available")
-
-
-# ==============================================================================
 # 4. SUITE 3: TARGET 2 — JUNE 1917 SUN YAT-SEN <-> DAI JITAO (0509 & 0511a/b)
 #    VISUAL TRANSCRIPTION LOCK, PHASE-PARITY THEOREM & COORDINATE ASYMMETRY
-# ==============================================================================
-
 def verify_june1917_structure():
     print("\n[Suite 3] Verifying June 1917 (JACAR B03050090200 fr. 0509 & 0511a/b) phase parity & coordinate z-score...")
-
     w_0509 = [
         "lidajysamy", "vemucekyri", "mevecafemu", "pokelubazi",
         "riyecafafi", "cymefymeca", "madamymiri", "pujihohehe",
@@ -534,40 +475,32 @@ def verify_june1917_structure():
         "jomoxafojy", "micycoteco", "fuhodijige", "cafenigymu", "pokycekige", "rudubyrijo",
         "jorinimafy", "fojylisicy", "mikyponice", "niyaminoma", "fykazokipa",
     ]
-
     def to_syls(words):
         s = "".join(words)
         assert len(s) % 2 == 0
         return [s[i:i+2] for i in range(0, len(s), 2)]
-
     s_0509 = to_syls(w_0509)
     s_0511a = to_syls(w_0511a)
     s_0511b = to_syls(w_0511b)
-
     assert len(s_0509) == 40 and len(s_0511a) == 86 and len(s_0511b) == 55
-
     assert s_0511a[3:7] == ["yo", "be", "my", "zo"]
     assert s_0511a[63:67] == ["yo", "be", "my", "zo"]
     assert (63 - 3) % 2 == 0
     assert s_0509[12:14] == ["ca", "fe"]
     assert s_0511a[80:82] == ["ca", "fe"]
     assert s_0511b[15:17] == ["ca", "fe"]
-
     codes_0509 = [s_0509[i] + s_0509[i+1] for i in range(0, 40, 2)]
     codes_0511a = [s_0511a[i] + s_0511a[i+1] for i in range(0, 86, 2)]
     codes_0511b = [s_0511b[i] + s_0511b[i+1] for i in range(1, 55, 2)]
     all_codes = codes_0509 + codes_0511a + codes_0511b
     assert len(all_codes) == 90
-
     freq = Counter(all_codes)
     repeats = {k: v for k, v in freq.items() if v >= 2}
     for expected_rep in ("cafe", "bemy", "kige", "fojy"):
         assert repeats.get(expected_rep, 0) >= 2, f"Missing expected aligned repeat {expected_rep}"
-
     even_cons = [c[0] for c in all_codes]
     odd_cons = [c[2] for c in all_codes]
     alphabet_c = sorted(set(even_cons) | set(odd_cons))
-
     ec = Counter(even_cons)
     oc = Counter(odd_cons)
     chi2_obs = sum(
@@ -575,7 +508,6 @@ def verify_june1917_structure():
         for ch in alphabet_c
         if (ec[ch] + oc[ch]) > 0
     )
-
     rng = random.Random(20261213)
     pooled_syls = [c[:2] for c in all_codes] + [c[2:] for c in all_codes]
     null_chi2 = []
@@ -593,21 +525,14 @@ def verify_june1917_structure():
     mu_c2, sd_c2 = statistics.mean(null_chi2), statistics.pstdev(null_chi2)
     z_cons = (chi2_obs - mu_c2) / sd_c2
     top3_share = (ec["m"] + ec["c"] + ec["k"]) / 90.0
-
     print(f"  Locked aligned groups : {len(all_codes)} codes; aligned 4-letter repeats = {dict(sorted(repeats.items()))}")
     print(f"  Even-consonant skew   : chi2 = {chi2_obs:.2f} vs null {mu_c2:.2f} +/- {sd_c2:.2f} -> z = +{z_cons:.2f} sigma")
     print(f"  Top-3 page consonants : m={ec['m']}, c={ec['c']}, k={ec['k']} ({100*top3_share:.1f}% of all 90 codes)")
     assert z_cons > 3.3 and top3_share > 0.45
-
-
-# ==============================================================================
 # 5. SUITE 4: TARGET 3 — HUANG XING MAY 1916 THREE-KANA FORMULA &
 #    TAISHO HEPBURN TELEGRAPH PHONOLOGY VERIFICATION
-# ==============================================================================
-
 def verify_huangxing_threekana():
     print("\n[Suite 4] Verifying Huang Xing May 1916 three-kana formula & Taisho Hepburn romanization rules...")
-
     S1 = [
         "a",  "ka", "sa",  "ta",  "na", "ha", "ma", "ya", "ra", "wa",
         "i",  "ki", "shi", "chi", "ni", "hi", "mi", "ri", "wi",
@@ -623,40 +548,31 @@ def verify_huangxing_threekana():
         "so", "se", "su", "shi","sa",
     ]
     assert len(S1) == 46 and len(S2) == 10 and len(S3) == 20
-
     s1_idx = {k: i for i, k in enumerate(S1)}
     s2_idx = {k: i for i, k in enumerate(S2)}
     s3_idx = {k: i for i, k in enumerate(S3)}
-
     def encode_3kana(code_int: int):
         k1 = S1[code_int // 200]
         k2 = S2[(code_int - 1) % 10]
         k3 = S3[((code_int - 1) // 10) % 20]
         return (k1, k2, k3)
-
     def decode_3kana(k1: str, k2: str, k3: str) -> int:
         base = s1_idx[k1] * 200
         tens = s3_idx[k3] * 10
         unit = s2_idx[k2] + 1
         return base + tens + unit
-
     for c in (1, 154, 164, 341, 344, 355, 361, 1730, 3932, 7193, 7300, 7349, 7359, 7236, 7806):
         tri = encode_3kana(c)
         assert decode_3kana(*tri) == c
-
     assert encode_3kana(7349) == ("we", "ke", "ta") and CTC["7349"] == "願"
     assert encode_3kana(7359) == ("we", "ke", "so") and CTC["7359"] == "顯"
     assert encode_3kana(7300) == ("we", "ko", "na") and CTC["7300"] == "韶"
     assert encode_3kana(7236) == ("we", "ka", "hi") and CTC["7236"] == "非"
-
     assert decode_3kana("a", "e", "so") == 154 and CTC["0154"] == "佛"
     assert decode_3kana("a", "e", "se") == 164 and CTC["0164"] == "併"
     k_nei = encode_3kana(355)
     assert k_nei == ("ka", "o", "so") and decode_3kana(*k_nei) == 355 and CTC["0355"] == "內"
-
     print("  Verified 3-kana round-trip bijection, 4 Taisho Hepburn ヱ->e groups (願/顯/韶/非), and Wang Kan 併肩/內應.")
-
-
 def main():
     print("==============================================================================")
     print("1916-1917 Revolutionary Intercepted Cipher Corpus — Deterministic Verification")
@@ -668,7 +584,5 @@ def main():
     verify_huangxing_threekana()
     print("\nALL 4 VERIFICATION SUITES PASSED DETERMINISTICALLY (EXIT CODE 0).")
     return 0
-
-
 if __name__ == "__main__":
     sys.exit(main())

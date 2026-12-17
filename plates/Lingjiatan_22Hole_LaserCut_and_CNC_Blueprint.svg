@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="103mm" height="134mm" viewBox="0 0 103 134">
+  <title>Lingjiatan 22-Aperture Xuannu Qimen Oracle Board — 1:1 Laser/CNC Blueprint (83 x 114 mm, Jason Yao)</title>
+  <!-- RED (#FF0000) = THROUGH-CUT (Outer Plaque + 22 Peg Apertures, 3.3mm dia) -->
+  <rect x="10.00" y="10.00" width="83.00" height="114.00" rx="8.00" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="27.50" cy="16.20" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="39.50" cy="16.20" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="51.50" cy="16.20" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="63.50" cy="16.20" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="75.50" cy="16.20" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="86.80" cy="29.50" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="86.80" cy="44.50" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="86.80" cy="59.50" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="86.80" cy="74.50" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="86.80" cy="89.50" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="86.80" cy="104.50" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="75.50" cy="117.80" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="63.50" cy="117.80" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="51.50" cy="117.80" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="39.50" cy="117.80" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="27.50" cy="117.80" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="16.20" cy="104.50" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="16.20" cy="89.50" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="16.20" cy="74.50" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="16.20" cy="59.50" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="16.20" cy="44.50" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <circle cx="16.20" cy="29.50" r="1.65" fill="none" stroke="#FF0000" stroke-width="0.25" />
+  <!-- BLUE (#0000FF) = VECTOR SCORE / ENGRAVE GEOMETRY -->
+  <circle cx="51.50" cy="67.00" r="27.40" fill="none" stroke="#0000FF" stroke-width="0.35" />
+  <circle cx="51.50" cy="67.00" r="12.20" fill="none" stroke="#0000FF" stroke-width="0.35" />
+  <polygon points="51.50,55.80 53.11,63.12 59.42,59.08 55.38,65.39 62.70,67.00 55.38,68.61 59.42,74.92 53.11,70.88 51.50,78.20 49.89,70.88 43.58,74.92 47.62,68.61 40.30,67.00 47.62,65.39 43.58,59.08 49.89,63.12" fill="none" stroke="#0000FF" stroke-width="0.35" />
+  <line x1="56.17" y1="55.73" x2="61.99" y2="41.69" stroke="#0000FF" stroke-width="0.25" />
+  <polygon points="51.50,41.60 49.80,52.90 53.20,52.90" fill="none" stroke="#0000FF" stroke-width="0.25" />
+  <text x="51.50" y="48.50" font-size="3.1" text-anchor="middle" fill="#111111">啟</text>
+  <line x1="62.77" y1="62.33" x2="76.81" y2="56.51" stroke="#0000FF" stroke-width="0.25" />
+  <polygon points="69.46,49.04 60.27,55.83 62.67,58.23" fill="none" stroke="#0000FF" stroke-width="0.25" />
+  <text x="65.36" y="54.24" font-size="3.1" text-anchor="middle" fill="#111111">藏</text>
+  <line x1="62.77" y1="71.67" x2="76.81" y2="77.49" stroke="#0000FF" stroke-width="0.25" />
+  <polygon points="76.90,67.00 65.60,65.30 65.60,68.70" fill="none" stroke="#0000FF" stroke-width="0.25" />
+  <text x="71.10" y="68.10" font-size="3.1" text-anchor="middle" fill="#111111">根</text>
+  <line x1="56.17" y1="78.27" x2="61.99" y2="92.31" stroke="#0000FF" stroke-width="0.25" />
+  <polygon points="69.46,84.96 62.67,75.77 60.27,78.17" fill="none" stroke="#0000FF" stroke-width="0.25" />
+  <text x="65.36" y="81.96" font-size="3.1" text-anchor="middle" fill="#111111">任</text>
+  <line x1="46.83" y1="78.27" x2="41.01" y2="92.31" stroke="#0000FF" stroke-width="0.25" />
+  <polygon points="51.50,92.40 53.20,81.10 49.80,81.10" fill="none" stroke="#0000FF" stroke-width="0.25" />
+  <text x="51.50" y="87.70" font-size="3.1" text-anchor="middle" fill="#111111">潛</text>
+  <line x1="40.23" y1="71.67" x2="26.19" y2="77.49" stroke="#0000FF" stroke-width="0.25" />
+  <polygon points="33.54,84.96 42.73,78.17 40.33,75.77" fill="none" stroke="#0000FF" stroke-width="0.25" />
+  <text x="37.64" y="81.96" font-size="3.1" text-anchor="middle" fill="#111111">柱</text>
+  <line x1="40.23" y1="62.33" x2="26.19" y2="56.51" stroke="#0000FF" stroke-width="0.25" />
+  <polygon points="26.10,67.00 37.40,68.70 37.40,65.30" fill="none" stroke="#0000FF" stroke-width="0.25" />
+  <text x="31.90" y="68.10" font-size="3.1" text-anchor="middle" fill="#111111">誕</text>
+  <line x1="46.83" y1="55.73" x2="41.01" y2="41.69" stroke="#0000FF" stroke-width="0.25" />
+  <polygon points="33.54,49.04 40.33,58.23 42.73,55.83" fill="none" stroke="#0000FF" stroke-width="0.25" />
+  <text x="37.64" y="54.24" font-size="3.1" text-anchor="middle" fill="#111111">床</text>
+  <polygon points="77.52,40.98 70.17,45.07 73.43,48.33" fill="none" stroke="#0000FF" stroke-width="0.30" />
+  <polygon points="77.52,93.02 73.43,85.67 70.17,88.93" fill="none" stroke="#0000FF" stroke-width="0.30" />
+  <polygon points="25.48,93.02 32.83,88.93 29.57,85.67" fill="none" stroke="#0000FF" stroke-width="0.30" />
+  <polygon points="25.48,40.98 29.57,48.33 32.83,45.07" fill="none" stroke="#0000FF" stroke-width="0.30" />
+  <!-- BLACK (#111111) = RASTER ENGRAVE GLYPHS -->
+  <text x="51.50" y="68.40" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#111111">母</text>
+  <text x="31.34" y="23.30" font-size="2.6" text-anchor="middle" fill="#111111">甲</text>
+  <text x="41.42" y="23.30" font-size="2.6" text-anchor="middle" fill="#111111">乙</text>
+  <text x="51.50" y="23.30" font-size="2.6" text-anchor="middle" fill="#111111">丙</text>
+  <text x="61.58" y="23.30" font-size="2.6" text-anchor="middle" fill="#111111">丁</text>
+  <text x="71.66" y="23.30" font-size="2.6" text-anchor="middle" fill="#111111">戊</text>
+  <text x="81.15" y="35.00" font-size="2.6" text-anchor="middle" fill="#111111">己</text>
+  <text x="81.15" y="48.20" font-size="2.6" text-anchor="middle" fill="#111111">庚</text>
+  <text x="81.15" y="61.40" font-size="2.6" text-anchor="middle" fill="#111111">辛</text>
+  <text x="81.15" y="74.60" font-size="2.6" text-anchor="middle" fill="#111111">壬</text>
+  <text x="81.15" y="87.80" font-size="2.6" text-anchor="middle" fill="#111111">癸</text>
+  <text x="81.15" y="101.00" font-size="2.6" text-anchor="middle" fill="#111111">子</text>
+  <text x="71.66" y="112.70" font-size="2.6" text-anchor="middle" fill="#111111">丑</text>
+  <text x="61.58" y="112.70" font-size="2.6" text-anchor="middle" fill="#111111">寅</text>
+  <text x="51.50" y="112.70" font-size="2.6" text-anchor="middle" fill="#111111">卯</text>
+  <text x="41.42" y="112.70" font-size="2.6" text-anchor="middle" fill="#111111">辰</text>
+  <text x="31.34" y="112.70" font-size="2.6" text-anchor="middle" fill="#111111">巳</text>
+  <text x="21.85" y="101.00" font-size="2.6" text-anchor="middle" fill="#111111">午</text>
+  <text x="21.85" y="87.80" font-size="2.6" text-anchor="middle" fill="#111111">未</text>
+  <text x="21.85" y="74.60" font-size="2.6" text-anchor="middle" fill="#111111">申</text>
+  <text x="21.85" y="61.40" font-size="2.6" text-anchor="middle" fill="#111111">酉</text>
+  <text x="21.85" y="48.20" font-size="2.6" text-anchor="middle" fill="#111111">戌</text>
+  <text x="21.85" y="35.00" font-size="2.6" text-anchor="middle" fill="#111111">亥</text>
+  <text x="51.5" y="130.5" font-size="2.4" text-anchor="middle" fill="#444444">XUANNU QIMEN · LINGJIATAN 87M4 JADE ORACLE BOARD (1:1 SCALE 83x114mm · RED=CUT, BLUE=SCORE · JASON YAO)</text>
+</svg>
